@@ -133,7 +133,7 @@ static void _Interface(char *buffer,int size) {
 static void _ChangeInterface(int direction) { ORISetDisk((ORIGetDisk() + direction + DISK_KINDS) % DISK_KINDS);_Say("Restart it now"); }
 
 static void _Joystick(char *buffer,int size) {
-    static const char *names[] = { "Cursors, SPACE","IJK","PASE" };
+    static const char *names[] = { "Cursors, SPACE","IJK","PASE","Left, Down, SPACE" };
     snprintf(buffer,size,"%s",names[KEYGetJoystick()]);
 }
 static void _ChangeJoystick(int direction) { KEYSetJoystick((KEYGetJoystick() + direction + JOYSTICKS) % JOYSTICKS); }

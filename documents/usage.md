@@ -58,6 +58,8 @@ The others are where they are on a PC. CTRL and T turns capitals on or off, as o
 
 A gamepad is the cursor keys and SPACE, unless "Gamepad" says it is an IJK or a PASE joystick interface. Only programs that were written for those can use them, but they can have two joysticks.
 
+**If a game goes left but not right, its key for right is DOWN.** LEFT and DOWN are side by side on an Oric, so some games use those two. Xenon 1 and Zorgon's Revenge do. Press Down on the keyboard, or set "Gamepad" to "Left, Down, SPACE".
+
 ## Options, on the PC
 
 | | |
@@ -68,7 +70,7 @@ A gamepad is the cursor keys and SPACE, unless "Gamepad" says it is an IJK or a 
 | `-realtape` | Load at a tape's real speed |
 | `-a` `-b` `-c` `-d <path>` | A `.dsk` file on the storage, in that drive |
 | `-disk` `-jasmin` `-nodisk` | With a Microdisc, a Jasmin, or neither. `-a` chooses by itself, so put these after it |
-| `-joystick <n>` | 0 the cursor keys, 1 IJK's, 2 PASE's |
+| `-joystick <n>` | 0 the cursor keys, 1 IJK's, 2 PASE's, 3 the same keys but right is DOWN |
 | `-printer` | What is printed goes to `/printer.txt` on the storage |
 | `-turbo` | The 6502 as fast as it will go |
 | `-storage <dir>` | What is used as the SD card. It is the current directory if not given |

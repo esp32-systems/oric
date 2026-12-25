@@ -6,7 +6,8 @@
   -disk -jasmin      with a Microdisc, or a Jasmin. -a finds out which by itself, so
                      if one of these is needed it goes after it
   -nodisk            with no disk interface
-  -joystick <n>      what gamepads are : 0 the cursor keys and SPACE, 1 IJK's, 2 PASE's
+  -joystick <n>      what gamepads are : 0 the cursor keys and SPACE, 1 IJK's, 2 PASE's,
+                     3 the same keys, but right is DOWN, as some games have it
   -printer           what is printed goes to /printer.txt on the storage
   -turbo             the 6502 as fast as it will go
   -speed <n>         run at n times the speed, 1-16 ; 0 is flat out

@@ -82,13 +82,14 @@ void VIDFlush(void);                                                            
 void VIDRedraw(void);                                                               // All of the next
 void VIDLine(const ULALINE *l);
 //      oric_keyboard.c
-enum { JOYSTICK_KEYS,JOYSTICK_IJK,JOYSTICK_PASE,JOYSTICKS };
+enum { JOYSTICK_KEYS,JOYSTICK_IJK,JOYSTICK_PASE,JOYSTICK_LEFT_DOWN,JOYSTICKS };          // Interfaces, or two sets of keys
 enum { PAD_UP = 1,PAD_DOWN = 2,PAD_LEFT = 4,PAD_RIGHT = 8,PAD_FIRE = 16 };
 void KEYUpdate(void);                                                               // Once a frame
 bool KEYIsDown(int row,uint8_t columns);                                            // Any of these (a bit is 0 for each)
 void KEYType(const char *text);
 bool KEYIsTyping(void);
 bool KEYIsNMI(void);
+bool KEYIsJoystick(void);                                                           // One of the interfaces is fitted
 void KEYSetPad(int n,uint8_t bits);                                                 // From a gamepad,
 void KEYHoldPad(int n,uint8_t bits);                                                // and from control.py
 void KEYSetJoystick(int kind);                                                      // What a gamepad is to the Oric

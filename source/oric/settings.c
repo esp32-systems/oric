@@ -75,7 +75,7 @@ static const struct {
     { "fasttape",0,1,_GetFast,_SetFast },
     { "display",50,60,SETGetDisplay,SETSetDisplay },
     { "turbo",0,1,_GetTurbo,_SetTurbo },
-    { "joystick",0,JOYSTICKS - 1,KEYGetJoystick,KEYSetJoystick },                   // Keys, IJK, or PASE
+    { "joystick",0,JOYSTICKS - 1,KEYGetJoystick,KEYSetJoystick },                   // Cursors, IJK, PASE, or LEFT and DOWN
     { "printer",0,1,_GetPrinter,_SetPrinter },
     { "volume",0,100,SETGetVolume,SETSetVolume }
 };

@@ -123,7 +123,7 @@ static void KEEPINRAM(_Outputs)(int64_t now) {
     wasWriting = isWriting;
 
     const bool isStrobe = (b & STROBE_BIT) != 0;
-    if (!isStrobe && KEYGetJoystick() != JOYSTICK_KEYS) in &= KEYReadJoystick(a,via.ddrA,true);
+    if (!isStrobe && KEYIsJoystick()) in &= KEYReadJoystick(a,via.ddrA,true);
     else if (KEYGetJoystick() == JOYSTICK_PASE) in &= KEYReadJoystick(a,via.ddrA,false);
     if (wasStrobe && !isStrobe) strobeAt = wasOutput ? now : now - STROBE_MOST;     // A character for the printer is a short pulse. It says that it has it.
     if (!wasStrobe && isStrobe && via.ddrA == 0xFF && now - strobeAt < STROBE_MOST) {
