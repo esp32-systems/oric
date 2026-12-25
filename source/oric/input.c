@@ -62,7 +62,7 @@ void INPRestart(void) { free(toType);toType = NULL;ORIReset(); }
 
 void INPLoadTape(void) {
     TPERewind();
-    ORISetDisk(false);                                                              // With one, it would want a disk.
+    ORISetDisk(DISK_NONE);                                                              // With one, it would want a disk.
     INPRestart();
     INPTypeWhenReady("CLOAD\"\"\\n");
 }

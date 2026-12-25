@@ -1,6 +1,6 @@
 # Using the Oric Atmos emulator
 
-It is an Oric Atmos or an Oric-1, with a cassette player, a Microdisc and a printer. It needs three ROMs : see `roms.md`.
+It is an Oric Atmos or an Oric-1, with a cassette player, a Microdisc or Jasmin disk interface, and a printer. It needs three ROMs : see `roms.md`.
 
 ## Building it
 
@@ -31,7 +31,9 @@ Or put `.tap` files on the SD card (on the PC, the `-storage` directory), press 
 build/oric -storage mydisks -a /game.dsk
 ```
 
-Or choose it for drive A in the menu, then "Restart". The Microdisc is fitted when a disk is put in drive A. Take it out ("Microdisc", "Not fitted") to use tapes with no disk. "Restart and CLOAD it" does that by itself.
+Or choose it for drive A in the menu, then "Restart". A disk interface, a Microdisc or a Jasmin, is fitted when a disk is put in drive A : the disk's first sector says which. Take it out ("Disk interface", "None") to use tapes with no disk. "Restart and CLOAD it" does that by itself.
+
+A Jasmin starts BASIC, and then its disk when its button is pressed. That is done for you after 3 seconds, if there is a disk in drive A. Its DOS's commands start with `!`, as in `!LOAD"NAME"`.
 
 What a program writes is saved in the `.dsk` file, a second later.
 
@@ -63,7 +65,7 @@ A gamepad is the cursor keys and SPACE, unless "Gamepad" says it is an IJK or a 
 | `-tape <path>` | A `.tap` file on the storage. It isn't loaded until `CLOAD""` |
 | `-realtape` | Load at a tape's real speed |
 | `-a` `-b` `-c` `-d <path>` | A `.dsk` file on the storage, in that drive |
-| `-disk` `-nodisk` | With a Microdisc, or without |
+| `-disk` `-jasmin` `-nodisk` | With a Microdisc, a Jasmin, or neither. `-a` chooses by itself, so put these after it |
 | `-joystick <n>` | 0 the cursor keys, 1 IJK's, 2 PASE's |
 | `-printer` | What is printed goes to `/printer.txt` on the storage |
 | `-turbo` | The 6502 as fast as it will go |

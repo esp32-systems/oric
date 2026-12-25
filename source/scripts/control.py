@@ -456,7 +456,7 @@ def Main():
   mkdir <dir>                   make a directory
   roms [local dir]              put the ROMs in /roms/oric (from build/roms/oric)
 
-  reset [atmos | oric1] [disk | nodisk]   turn it off and on, perhaps as another machine
+  reset [atmos | oric1] [disk | jasmin | nodisk]   turn it off and on, perhaps as another machine
   sound                         what was played in the last 10ms
   turbo [n]                     the 6502's (0 or 1)
   tape [name | -]               what tape is in, or change it (- for none)
@@ -552,12 +552,12 @@ def Run(link,words,args):
         Need(words,1,1,"mkdir <dir>")
         storage.MakeDirectory(words[0])
     elif command == "reset":
-        Need(words,0,2,"reset [atmos | oric1] [disk | nodisk]")
+        Need(words,0,2,"reset [atmos | oric1] [disk | jasmin | nodisk]")
         for w in words:
-            if w not in ("atmos","oric1","disk","nodisk"): raise ControlError("reset [atmos | oric1] [disk | nodisk]")
+            if w not in ("atmos","oric1","disk","jasmin","nodisk"): raise ControlError("reset [atmos | oric1] [disk | jasmin | nodisk]")
         if words:
             oric1 = MACHINES.get(words[0],"0")
-            link.Command("RESET",oric1,"1" if "disk" in words else "0")
+            link.Command("RESET",oric1,"1" if "disk" in words else "2" if "jasmin" in words else "0")
         else: link.Command("RESET")
     elif command == "sound":
         Need(words,0,0,"sound")

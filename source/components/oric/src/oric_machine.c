@@ -33,7 +33,6 @@
 
 #define TOP_50          (65)                                                        // The first line with a picture
 #define TOP_60          (32)
-#define DISK_REGISTERS  (0x10)                                                      // Of the $0300 page : a Microdisc's 16
 #define AY_PORT         (14)
 #define AY_MIXER        (7)
 #define AY_PORT_OUT     (0x40)
@@ -43,6 +42,7 @@
 #define STROBE_BIT      (0x10)
 #define MOTOR_BIT       (0x40)
 #define STROBE_MOST     (100)                                                       // Cycles. Longer isn't the printer's : CSAVE does that.
+#define JASMIN_FRAMES   (150)                                                       // From a reset to its button being pressed
 #define TURBO_LEAST     (2)                                                         // Times as fast
 #define TURBO_MOST      (64)
 
@@ -51,7 +51,8 @@ static VIA via;
 static int64_t clock = 0,lineStart = 0,frameStart = 0;
 static int budget = 0,over = 0,rate = 1;                                            // CPU cycles asked for, left from last time, and in each cycle
 static bool running = false;                                                        // The CPU is
-static bool isOric1 = false,wantsOric1 = false,wantsDisk = false;
+static bool isOric1 = false,wantsOric1 = false;
+static int wantsDisk = DISK_NONE,sinceReset = 0;                                    // Frames
 static int turboRate = TURBO_LEAST;
 static bool turbo = false;
 static bool wasStrobe = true;
@@ -59,8 +60,8 @@ static int64_t strobeAt = 0;                                                    
 
 void ORISetOric1(bool on) { wantsOric1 = on; }
 bool ORIIsOric1(void) { return wantsOric1; }
-void ORISetDisk(bool on) { wantsDisk = on; }
-bool ORIHasDisk(void) { return wantsDisk; }
+void ORISetDisk(int kind) { wantsDisk = (kind >= 0 && kind < DISK_KINDS) ? kind : DISK_NONE; }
+int ORIGetDisk(void) { return wantsDisk; }
 int64_t KEEPINRAM(ORIClock)(void) { return clock; }
 int ORIFrameCycle(void) { return (int)(clock - frameStart); }
 void ORIPressNMI(void) { M65NMI(&cpu6502); }
@@ -100,7 +101,7 @@ static inline int64_t _Now(int left) {
 }
 
 static void KEEPINRAM(_CheckInterrupt)(int64_t now) {
-    M65SetIRQ(&cpu6502,VIAInterrupt(&via,now) || (oric.hasDisk && DSKIsInterrupting()));
+    M65SetIRQ(&cpu6502,VIAInterrupt(&via,now) || (oric.disk != DISK_NONE && DSKIsInterrupting()));
 }
 
 /**
@@ -138,8 +139,8 @@ static void KEEPINRAM(_Outputs)(int64_t now) {
 
 uint8_t KEEPINRAM(ORIReadChip)(uint16_t a,int left) {
     const int64_t now = _Now(left);
-    if (oric.hasDisk && (a & 0xF0) == DISK_REGISTERS) {
-        const uint8_t d = DSKRead(a & 15,now);
+    if (oric.disk != DISK_NONE && DSKIsAt(a)) {
+        const uint8_t d = DSKRead(a,now);
         _CheckInterrupt(now);M65Stop(&cpu6502);
         return d;
     }
@@ -151,7 +152,7 @@ uint8_t KEEPINRAM(ORIReadChip)(uint16_t a,int left) {
 
 void KEEPINRAM(ORIWriteChip)(uint16_t a,uint8_t d,int left) {
     const int64_t now = _Now(left);
-    if (oric.hasDisk && (a & 0xF0) == DISK_REGISTERS) DSKWrite(a & 15,d,now);
+    if (oric.disk != DISK_NONE && DSKIsAt(a)) DSKWrite(a,d,now);
     else {
         const int reg = a & 15;
         TPERun(now);
@@ -181,13 +182,13 @@ void KEEPINRAM(ORITapeEdge)(bool level,int64_t at) { VIASetControlLine(&via,VIA_
 static void KEEPINRAM(_RunTo)(int64_t to) {
     while (clock < to) {
         TPERun(clock);
-        if (oric.hasDisk) FDCRun(&oric.fdc,clock);
+        if (oric.disk != DISK_NONE) FDCRun(&oric.fdc,clock);
         _CheckInterrupt(clock);
         int64_t next = to;
         const uint32_t viaNext = VIACyclesToInterrupt(&via,clock);
         if (viaNext != 0 && clock + viaNext < next) next = clock + viaNext;
         if (TPENext() < next) next = TPENext();
-        if (oric.hasDisk && FDCNext(&oric.fdc) < next) next = FDCNext(&oric.fdc);
+        if (oric.disk != DISK_NONE && FDCNext(&oric.fdc) < next) next = FDCNext(&oric.fdc);
         if (next <= clock) next = clock + 1;
         budget = (int)(next - clock) * rate - over;
         running = true;
@@ -203,6 +204,16 @@ static void KEEPINRAM(_RunTo)(int64_t to) {
         const int total = over + used;
         if (rate == 1) { clock += total;over = 0; } else { clock += total / rate;over = total % rate; }
     }
+}
+
+/**
+ * @brief      A Jasmin starts BASIC, and its disk only when its button is pressed. If there is one in drive A, that is
+ *             done for you, once BASIC has set up what it does.
+ */
+static void _PressBoot(void) {
+    DSKPressBoot();
+    VIAReset(&via,clock);_Outputs(clock);
+    CPUReset6502();
 }
 
 /**
@@ -233,13 +244,16 @@ void KEEPINRAM(ORIRunFrame)(bool draw) {
     oric.ula.frames++;
     AUDAdvance(clock);
     DSKUpdate();PRTUpdate();
+    if (++sinceReset == JASMIN_FRAMES && oric.disk == DISK_JASMIN && DSKWhere(0)[0] != '\0') _PressBoot();
 }
 
 void ORIReset(void) {
     if (isOric1 != wantsOric1 || MEMGetROM() == NULL) { isOric1 = wantsOric1;MEMUseROM(isOric1);TPESetTraps(); }
-    oric.hasDisk = wantsDisk;
+    if (wantsDisk == DISK_JASMIN && !MEMHasJasmin()) { LOG("There is no jasmin.rom, so no Jasmin");wantsDisk = DISK_NONE; }
+    oric.disk = wantsDisk;sinceReset = 0;
     MEMReset();
-    MEMMap(!oric.hasDisk,oric.hasDisk);
+    MEMUseEPROM(oric.disk == DISK_JASMIN);
+    MEMMap(oric.disk != DISK_MICRODISC,oric.disk == DISK_MICRODISC);
     VIAReset(&via,clock);
     ULAReset(&oric.ula);
     AYReset(&oric.ay);oric.ayRegister = -1;
@@ -261,4 +275,4 @@ bool ORIInitialise(void) { return MEMInitialise() && VIDInitialise(); }
  *
  * @param[in]  roms  They are in ORICROM's order, and stay where they are
  */
-void ORISetROMs(const ROMFILE *roms) { MEMSetROMs(roms[ROM_ATMOS].data,roms[ROM_ORIC1].data,roms[ROM_MICRODISC].data); }
+void ORISetROMs(const ROMFILE *roms) { MEMSetROMs(roms[ROM_ATMOS].data,roms[ROM_ORIC1].data,roms[ROM_MICRODISC].data,roms[ROM_JASMIN].data); }

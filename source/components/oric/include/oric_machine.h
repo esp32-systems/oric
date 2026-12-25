@@ -27,14 +27,16 @@
 #define ORIC_NEVER      (INT64_MAX / 2)
 
 //      The ROMs, in the order that ORISetROMs() has them
-typedef enum { ROM_ATMOS,ROM_ORIC1,ROM_MICRODISC,ORIC_ROMS } ORICROM;
+typedef enum { ROM_ATMOS,ROM_ORIC1,ROM_MICRODISC,ROM_JASMIN,ORIC_ROMS } ORICROM;
+
+enum { DISK_NONE,DISK_MICRODISC,DISK_JASMIN,DISK_KINDS };
 
 typedef struct {
     ULA ula;
     AY8912 ay;                                                                      // Its registers, for the CPU. Core 1 has another, that makes the sound.
     int ayRegister;                                                                 // -1 for none
     FDC fdc;
-    bool hasDisk;                                                                   // A Microdisc is fitted
+    int disk;                                                                       // The interface that is fitted : one of these
 } ORIC;
 extern ORIC oric;
 
@@ -50,8 +52,8 @@ void ORISetROMs(const ROMFILE *roms);                                           
 void ORIReset(void);                                                                // Turn it off, and on
 void ORISetOric1(bool on);                                                          // These two are from the next reset.
 bool ORIIsOric1(void);
-void ORISetDisk(bool on);                                                           // Fit a Microdisc
-bool ORIHasDisk(void);
+void ORISetDisk(int kind);                                                          // Fit an interface, or DISK_NONE
+int ORIGetDisk(void);
 void ORIRunFrame(bool draw);
 int64_t ORIClock(void);                                                             // Cycles since the start
 int ORIFrameCycle(void);                                                            // and since this frame began
@@ -110,8 +112,11 @@ bool DSKInsert(int drive,const char *name);                                     
 const char *DSKWhere(int drive);
 void DSKUpdate(void);                                                               // Save what has been written. Call it each frame
 void DSKReset(void);
-uint8_t DSKRead(int reg,int64_t now);                                               // $0310-$031F
-void DSKWrite(int reg,uint8_t d,int64_t now);
+int DSKKind(int drive);                                                             // The interface that its disk starts with
+void DSKPressBoot(void);                                                            // The Jasmin's button
+bool DSKIsAt(uint8_t a);                                                            // Is this, in $0300-$03FF, one of its registers ?
+uint8_t DSKRead(uint8_t a,int64_t now);
+void DSKWrite(uint8_t a,uint8_t d,int64_t now);
 bool DSKIsInterrupting(void);
 //      oric_printer.c
 void PRTSetOn(bool on);

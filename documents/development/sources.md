@@ -4,8 +4,9 @@
 
 | Source | What was taken from it |
 | --- | --- |
-| The three ROMs, disassembled | The tape's routines and signal, the keyboard, the Microdisc's addresses |
-| MAME 0.289 | Run, to compare the picture and eight disks with |
+| The four ROMs, disassembled | The tape's routines and signal, the keyboard, the Microdisc's and Jasmin's addresses |
+| MAME 0.289 | Run, to compare the picture and ten disks with. Its `jasmin.cpp` was read for the registers |
+| CLK, https://github.com/TomHarte/CLK | Its Microdisc and Jasmin were read for the registers |
 | cc65's `atmos-ijk.s` and `atmos-pase.s`, https://github.com/cc65/cc65 | How the joystick interfaces are read |
 | SingleStepTests' 6502 | Tests of each instruction. Downloaded by the test |
 

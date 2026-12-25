@@ -16,7 +16,7 @@
 //          -tape <path>        A .tap file on the storage
 //          -realtape           Load at a tape's real speed
 //          -a -b -c -d <path>  A .dsk file on the storage, in that drive. -a starts from it
-//          -disk -nodisk       With a Microdisc, or without
+//          -disk -jasmin -nodisk   With a Microdisc, a Jasmin, or neither. -a chooses for itself
 //          -joystick <n>       What gamepads are : 0 the cursor keys and SPACE, 1 IJK's, 2 PASE's
 //          -printer            What is printed goes to /printer.txt
 //          -turbo              The 6502 as fast as it will go
@@ -47,7 +47,8 @@
 #define MOST_LOADED     (4 * 1024 * 1024)
 
 static ROMFILE roms[ORIC_ROMS + 1] = {                                              // In ORICROM's order
-    { "basic11b.rom",ORIC_ROM_SIZE },{ "basic10.rom",ORIC_ROM_SIZE },{ "microdis.rom",ORIC_EPROM_SIZE },{ NULL }
+    { "basic11b.rom",ORIC_ROM_SIZE },{ "basic10.rom",ORIC_ROM_SIZE },{ "microdis.rom",ORIC_EPROM_SIZE },
+    { "jasmin.rom",ORIC_JASMIN_SIZE,true },{ NULL }
 };
 
 static int speed = -1;
@@ -59,8 +60,9 @@ static void _Options(void) {
         const char *option = COMArgument(i),*value = COMArgument(i + 1);
         if (strcmp(option,"-atmos") == 0) ORISetOric1(false);
         if (strcmp(option,"-oric1") == 0) ORISetOric1(true);
-        if (strcmp(option,"-disk") == 0) ORISetDisk(true);
-        if (strcmp(option,"-nodisk") == 0) ORISetDisk(false);
+        if (strcmp(option,"-disk") == 0) ORISetDisk(DISK_MICRODISC);
+        if (strcmp(option,"-jasmin") == 0) ORISetDisk(DISK_JASMIN);
+        if (strcmp(option,"-nodisk") == 0) ORISetDisk(DISK_NONE);
         if (strcmp(option,"-realtape") == 0) TPESetFast(false);
         if (strcmp(option,"-printer") == 0) PRTSetOn(true);
         if (strcmp(option,"-turbo") == 0) ORISetTurbo(true);
@@ -70,7 +72,7 @@ static void _Options(void) {
         if (value == NULL) continue;
         if (option[0] == '-' && option[1] >= 'a' && option[1] < 'a' + FDC_DRIVES && option[2] == '\0') {
             if (!DSKInsert(option[1] - 'a',value)) LOG("%s can't be used as a disk",value);
-            else if (option[1] == 'a') ORISetDisk(true);
+            else if (option[1] == 'a') ORISetDisk(DSKKind(0));
         }
         if (strcmp(option,"-tape") == 0 && !TPEInsert(value)) LOG("%s can't be used as a tape",value);
         if (strcmp(option,"-joystick") == 0) KEYSetJoystick(abs(atoi(value)) % JOYSTICKS);

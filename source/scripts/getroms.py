@@ -24,6 +24,7 @@ ROMS = {                                                                        
     "ed28568574716eef5d7c0fde2568d7a47a6e4b1fbca81daff3be05e45723466d":"basic11b.rom",
     "83d341dab126092f7a6d56f6a92bca0643ff3aa6529d896085004f958c9be2ff":"basic10.rom",
     "1b82882eeaddba463e3f89218fd9eb30147345e540bbccf96bf30c14d2e45941":"microdis.rom",
+    "60d9aaaa7e787080779acbf8ad7af81fe9b8851af5e395c2f3bf10c114a76a23":"jasmin.rom", # Only for a Jasmin
 }
 
 def Files(source):

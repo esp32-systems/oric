@@ -3,7 +3,9 @@
   -tape <path>       a .tap file on the storage, for CLOAD
   -realtape          load at a tape's real speed
   -a -b -c -d <path> a .dsk file on the storage, in that drive. -a starts from it
-  -disk -nodisk      with a Microdisc disk interface, or without
+  -disk -jasmin      with a Microdisc, or a Jasmin. -a finds out which by itself, so
+                     if one of these is needed it goes after it
+  -nodisk            with no disk interface
   -joystick <n>      what gamepads are : 0 the cursor keys and SPACE, 1 IJK's, 2 PASE's
   -printer           what is printed goes to /printer.txt on the storage
   -turbo             the 6502 as fast as it will go

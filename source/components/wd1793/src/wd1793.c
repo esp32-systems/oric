@@ -16,6 +16,10 @@
 //      stage of a command says when the next is. In a file, the $A1 and $C2 of a mark are ordinary bytes, so a mark is
 //      three $A1s and what comes after them.
 //
+//      The WD1770 has the same commands, but turns the motor on and off itself, and has that in its status. That it
+//      has got up to speed stays there after it stops (the Jasmin's ROM looks 2.4 seconds later). It has no
+//      ready input, and doesn't compare the side.
+//
 //      Kinder than a real one : a byte that the CPU isn't ready for is waited for, for up to a few more bytes' time.
 //
 
@@ -23,6 +27,7 @@
 #include "common_module.h"
 #include "wd1793_module.h"
 
+#define MOTOR_TURNS     (10)                                                        // A 1770's goes on for this many
 #define NEVER           (INT64_MAX / 2)
 #define BYTE_US         (32)
 #define MS              (1000)
@@ -37,14 +42,14 @@
 #define WRITE_ZEROS     (12)
 #define MARK_CRC        (0xCDB4)                                                    // After three $A1s
 
-enum { BUSY = 1,INDEX = 2,REQUEST = 2,TRACK_0 = 4,LOST = 4,BAD_CRC = 8,NOT_FOUND = 16,LOADED = 32,DELETED = 32,PROTECTED = 64,NOT_READY = 128 };
+enum { BUSY = 1,INDEX = 2,REQUEST = 2,TRACK_0 = 4,LOST = 4,BAD_CRC = 8,NOT_FOUND = 16,LOADED = 32,DELETED = 32,SPUN_UP = 32,PROTECTED = 64,NOT_READY = 128,MOTOR = 128 };
 enum { IDLE,START,STEP,VERIFY,GET,PUT,PUT_TRACK,FAIL,DONE,AT_INDEX };
 
 void FDCReset(FDC *f) {
     f->status = f->command = f->track = f->data = 0;f->sector = 1;
     f->interrupt = f->request = false;
     f->drive = f->side = 0;
-    f->stage = IDLE;f->direction = 1;f->next = NEVER;
+    f->stage = IDLE;f->direction = 1;f->next = NEVER;f->used = -NEVER;
 }
 
 bool FDCIsBusy(const FDC *f) { return f->stage != IDLE; }
@@ -100,7 +105,7 @@ static int _FindID(FDC *f,bool isAny,int64_t now,int *far) {
         if (b[p] != 0xA1 || p + 10 > size || b[p + 1] != 0xA1 || b[p + 2] != 0xA1 || b[p + 3] != 0xFE) continue;
         const uint8_t *id = b + p + 4;
         if (!isAny && (id[0] != f->track || id[2] != f->sector)) continue;
-        if (!isAny && (f->command & 2) && (id[1] & 1) != ((f->command >> 3) & 1)) continue; // (It is to look at the side too.)
+        if (!isAny && !f->is1770 && (f->command & 2) && (id[1] & 1) != ((f->command >> 3) & 1)) continue; // (It is to look at the side too.)
         *far = i + 10;
         return p + 4;
     }
@@ -152,6 +157,7 @@ static void _Begin(FDC *f,int64_t now) {
         _Wait(f,STEP,0,now);
         return;
     }
+    if (d == NULL && f->is1770) { _Wait(f,FAIL,TURNS * (int64_t)_Turn(f),now);return; }
     if (d == NULL) { f->status |= NOT_READY;_Finish(f);return; }
     const bool isWrite = type == 10 || type == 11 || type == 15;
     if (isWrite && d->isProtected) { f->status |= PROTECTED;_Finish(f);return; }
@@ -290,7 +296,7 @@ static void _PutTrack(FDC *f,int64_t now) {
 void KEEPINRAM(FDCRun)(FDC *f,int64_t now) {
     while (now >= f->next) {
         const int64_t at = f->next;
-        f->next = NEVER;
+        f->next = NEVER;f->used = at;
         switch (f->stage) {
             case START:     f->steps = 0;_Begin(f,at);break;
             case STEP:      _Step(f,at);break;
@@ -319,10 +325,11 @@ uint8_t KEEPINRAM(FDCRead)(FDC *f,int reg,int64_t now) {
     f->interrupt = false;
     const FDCDISK *d = _Disk(f);
     uint8_t s = f->status;
-    if (d == NULL) s |= NOT_READY;
+    const bool isTurning = f->is1770 && now - f->used < MOTOR_TURNS * (int64_t)_Turn(f);
+    if (f->is1770) s |= isTurning ? MOTOR : 0; else if (d == NULL) s |= NOT_READY;
     if (f->command >= 0x80 && (f->command & 0xF0) != 0xD0) return s | (f->request ? REQUEST : 0);
     s &= BUSY | BAD_CRC | NOT_FOUND | NOT_READY;                                    // After a step, or stopping one
-    if (f->command & 8) s |= LOADED;
+    if (f->is1770) s |= (f->used >= 0 && d != NULL) ? SPUN_UP : 0; else if (f->command & 8) s |= LOADED;
     if (f->head[f->drive] == 0) s |= TRACK_0;
     if (d != NULL && now % _Turn(f) < INDEX_US) s |= INDEX;
     if (d != NULL && d->isProtected) s |= PROTECTED;
@@ -342,6 +349,6 @@ void KEEPINRAM(FDCWrite)(FDC *f,int reg,uint8_t d,int64_t now) {
         return;
     }
     if (f->status & BUSY) return;
-    f->command = d;f->interrupt = f->request = false;f->status = BUSY;
+    f->command = d;f->interrupt = f->request = false;f->status = BUSY;f->used = now;
     _Wait(f,START,START_US,now);
 }

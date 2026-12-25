@@ -10,6 +10,7 @@ On 25th December 2026 : "create an emulator for the oric atmos here using the re
 
 - It is an Oric-1 as well, as the ROMs supplied had both, and many programs need one.
 - The Microdisc is the disk interface, as at least 149 of the 221 disks supplied start with it.
+- The owner, 25th December 2026 : it goes to `esp32-systems/oric`, has a Jasmin, and may use the board when the other sessions don't need it.
 - Tapes load by catching the ROM, but the signal is always there too.
 - The whole program is GPL v3, as the 6502 is partly xemu's.
 
@@ -18,7 +19,7 @@ On 25th December 2026 : "create an emulator for the oric atmos here using the re
 - [x] 1. The first documents, and the repository
 - [x] 2. The framework, renamed. `testdisplay` builds for the PC, and the emulator for the board
 - [x] 3. The CPU, tested
-- [ ] 3a. Its speed on the board. **Needs the board**
+- [ ] 3a. Its speed on the board
 - [x] 4. Memory, interrupts and timers, `control.py`, the debugger
 - [x] 5. The picture and the keyboard
 - [x] 6. Tapes, then disks
@@ -27,13 +28,12 @@ On 25th December 2026 : "create an emulator for the oric atmos here using the re
 - [x] 9. Turbo, on the PC
 - [x] 10. Real programs, and comparing with MAME
 - [x] 11. The rest of the documents
-- [ ] 12. Run it on the board. **Needs the owner's word**
+- [x] 12. The Jasmin
+- [ ] 13. Run it on the board. The owner agreed on 25th December 2026, when it is free
 
 ## Put off till later
 
 | Question | What was done meanwhile |
 | --- | --- |
-| When can the board be used ? | It was only built for it |
-| Where does the repository go ? | It is local, with no remote. The names in `flash.py` are a guess, `esp32-systems/oric` |
-| All three ROMs are needed, even for an Atmos with no disk. Is that right ? | It is, as in the other systems |
-| Is the Jasmin wanted ? | It is in `../todo.md`. Its ROM was in the owner's zip file |
+| Is it to be public ? | It is private, as new ones start |
+| All three ROMs are needed, even for an Atmos with no disk. Is that right ? | It is, as in the other systems. The Jasmin's can be left out |

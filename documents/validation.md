@@ -16,6 +16,7 @@ From the archive that the owner supplied. None is in the repository. "Played" me
 | --- | --- |
 | Linker (an `ORICDISK` image) | Title |
 | Pinforic (Sedoric 3) | Starts. A program was saved, and loaded again after a restart |
+| FT-DOS, and Goog (TDOS), on a Jasmin | Start. A program was saved, and loaded again after a restart. Six commands were typed in MAME too, and the screens were the same |
 
 ## All of them, by a script
 
@@ -25,6 +26,6 @@ Each was started on an Atmos, and what was on the screen at the end was read. **
 | --- | --- |
 | 964 tapes | 756 started. 152 loaded and went back to "Ready", as they don't start themselves. 10 gave a BASIC error or have the word on their screen. 46 seemed stuck |
 | The 46 | Most are dumps that the archive marks as bad, parts of a larger program, for an Oric-1, or were running after all. The others end early |
-| 221 disks | 149 found a system. 26 of those then say "DOS is altered". 72 say there is none, or ask for a system disk. Four of the 221 files aren't disk images that it knows |
+| 221 disks | 149 found a system. 26 of those then say "DOS is altered". 72 say there is none, or ask for a system disk. Two of the 72 were for a Jasmin, and now start. 30 or more are MS-DOS disks. Four of the 221 files aren't disk images that it knows |
 
 Eight disks, some of which gave those messages, were run in MAME too. Its screens were the same.

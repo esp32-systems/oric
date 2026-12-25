@@ -8,7 +8,7 @@ All as of 25th December 2026.
 
 ## What it hasn't got
 
-- The Jasmin, and other disk interfaces than the Microdisc. A disk that starts itself in one of those says "No operating system on disc".
+- Other disk interfaces than the Microdisc and the Jasmin. A disk for one of those says "No operating system on disc".
 - The Telestrat, and the 16K Oric-1.
 - Saving to a tape at the slow speed as it would sound. `CSAVE` is always caught.
 
@@ -19,6 +19,8 @@ All as of 25th December 2026.
 - Where the picture starts, after the frame does, is not from a measurement. Nothing in the machine can see it without an extra wire.
 - Loading is quick : the ROM's routines are caught. A program with its own loader hears the tape's signal, at its real speed.
 - A byte that the CPU is slow to take from the disk is waited for, for up to 200us. A real one would lose it.
+- With a Jasmin, `-type` types into BASIC before the disk has started. Use `control.py type` later.
+- With none of a Jasmin's drives chosen, it uses the last that was.
 - Turbo makes only the CPU faster. A program that times itself by counting instructions goes wrong.
 - On a 60Hz display one frame in five is shown twice, as the Oric's are 50 a second. "Display" in the board's menu makes it 50Hz, if the monitor can.
 - The AY-3-8912's port B isn't on its pins, so it is only a register.

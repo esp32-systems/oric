@@ -14,7 +14,8 @@
 //
 //          $0000-$BFFF     RAM, with the screen at its top
 //          $0300-$03FF     The chips
-//          $C000-$FFFF     The ROM. With a Microdisc its EPROM can be at $E000, or this can all be RAM.
+//          $C000-$FFFF     The ROM. A disk interface can make it RAM, with its own EPROM at the
+//                          top ($E000 for the Microdisc, $F800 for the Jasmin) or not.
 //
 //      A trap is a JAM instruction put in the ROM's copy. The debugger and so on are shown the ROM as it was.
 //
@@ -30,7 +31,8 @@
 #define PAGES           (256)
 #define CHIPS_PAGE      (0x03)
 #define ROM_PAGE        (ORIC_ROM_AT >> 8)
-#define EPROM_PAGE      (0xE0)
+#define MICRODISC_PAGE  (0xE0)
+#define JASMIN_PAGE     (0xF8)
 #define JAM             (0x02)
 #define FILL_BLOCK      (128)                                                       // New RAM is this many $00s, then $FFs
 
@@ -40,7 +42,8 @@ M65STATE cpu6502;
 static const uint8_t *readPage[PAGES];                                              // NULL : the chips
 static uint8_t *writePage[PAGES];
 static uint8_t nowhere[PAGES];                                                      // Where writes to the ROM go
-static const uint8_t *romAtmos,*romOric1,*eprom,*romNow;
+static const uint8_t *romAtmos,*romOric1,*romMicrodisc,*romJasmin,*eprom,*romNow;
+static int epromPage = MICRODISC_PAGE;
 
 bool MEMInitialise(void) {
     #ifdef RUNTIME
@@ -52,7 +55,11 @@ bool MEMInitialise(void) {
     return oricMemory.ram != NULL && oricMemory.rom != NULL;
 }
 
-void MEMSetROMs(const uint8_t *atmos,const uint8_t *oric1,const uint8_t *e) { romAtmos = atmos;romOric1 = oric1;eprom = e; }
+void MEMSetROMs(const uint8_t *atmos,const uint8_t *oric1,const uint8_t *microdisc,const uint8_t *jasmin) {
+    romAtmos = atmos;romOric1 = oric1;romMicrodisc = microdisc;romJasmin = jasmin;
+}
+bool MEMHasJasmin(void) { return romJasmin != NULL; }
+void MEMUseEPROM(bool isJasmin) { eprom = isJasmin ? romJasmin : romMicrodisc;epromPage = isJasmin ? JASMIN_PAGE : MICRODISC_PAGE; }
 
 void MEMUseROM(bool isOric1) {
     romNow = isOric1 ? romOric1 : romAtmos;
@@ -72,7 +79,7 @@ void MEMMap(bool isROMOn,bool isEPROMOn) {
         readPage[p] = writePage[p] = (p == CHIPS_PAGE) ? NULL : ram;
         if (p < ROM_PAGE) continue;
         if (isROMOn) { readPage[p] = oricMemory.rom + (p - ROM_PAGE) * 256;writePage[p] = nowhere; }
-        if (isEPROMOn && p >= EPROM_PAGE) { readPage[p] = eprom + (p - EPROM_PAGE) * 256;writePage[p] = nowhere; }
+        if (isEPROMOn && p >= epromPage) { readPage[p] = eprom + (p - epromPage) * 256;writePage[p] = nowhere; }
     }
 }
 

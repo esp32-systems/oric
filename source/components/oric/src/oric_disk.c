@@ -2,20 +2,26 @@
 // *******************************************************************************************
 //
 //      Name :      oric_disk.c
-//      Purpose :   The Microdisc : its registers, and disks from .dsk files.
+//      Purpose :   The Microdisc and the Jasmin : their registers, and disks from .dsk files.
 //      Date :      25th December 2026
 //      Author :    Paul Robson (paul@robsons.org.uk) and claude.ai
 //
 // *******************************************************************************************
 // *******************************************************************************************
 //
-//      $0310-$0313 are the WD1793's. Then :
+//      The Microdisc's $0310-$0313 are its WD1793's. Then :
 //
 //          $0314 (write)   0       Allow its interrupt         5,6     Drive
 //                          1       The BASIC ROM is on         7       The EPROM is off
 //                          4       Side
 //          $0314 (read)    7       0 if it wants an interrupt
 //          $0318 (read)    7       0 if it wants a byte moved
+//
+//      The Jasmin's $03F4-$03F7 are its WD1770's, whose DRQ interrupts the CPU. The others are written, and only bit 0 :
+//
+//          $03F8   Side                                $03FB   The BASIC ROM is off, so its own is there
+//          $03F9   0 stops and resets the WD1770       $03FC   Drive A, and so on to $03FF
+//          $03FA   All 64K is RAM
 //
 //      A .dsk file has 256 bytes first, then 6400 for each track, all of side 0's then all of side 1's. An older kind
 //      has only the sectors, so the rest of each track is made up, and it can't be written to.
@@ -43,10 +49,19 @@
 #define SIDE            (0x10)
 #define EPROM_OFF       (0x80)
 #define NOT_WANTED      (0x80)
+#define MICRODISC_AT    (0x10)                                                      // In page 3
+#define JASMIN_AT       (0xF4)
+#define JASMIN_SIDE     (0xF8)
+#define JASMIN_RUN      (0xF9)
+#define JASMIN_RAM      (0xFA)
+#define JASMIN_ROM_OFF  (0xFB)
+#define JASMIN_DRIVE    (0xFC)
+#define STA_ABSOLUTE    (0x8D)
 #define SAVE_AFTER      (ORIC_CLOCK)
 
 static char where[FDC_DRIVES][FS_MAXFILENAMESIZE+1];
-static uint8_t control = 0;
+static uint8_t control = 0;                                                         // The Microdisc's
+static bool ramOn = false,romOff = false;                                           // The Jasmin's
 static int64_t lastUsed = 0;
 
 const char *DSKWhere(int drive) { return where[drive]; }
@@ -182,21 +197,70 @@ void DSKUpdate(void) {
 //
 // *******************************************************************************************
 
-void DSKReset(void) {
-    for (int i = 0;i < FDC_DRIVES;i++) _Save(i);
-    FDCReset(&oric.fdc);control = 0;
+/**
+ * @brief      What a disk is for. The code in the first sector of a Jasmin's uses that one's registers.
+ */
+int DSKKind(int drive) {
+    const uint8_t *p = oric.fdc.disk[drive].data;
+    int sector = 0;
+    for (int i = 0;p != NULL && i < TRACK_SIZE - SECTOR_SIZE - 4;i++) {
+        if (p[i] != 0xA1 || p[i + 1] != 0xA1 || p[i + 2] != 0xA1) continue;
+        if (p[i + 3] == 0xFE) sector = p[i + 6];
+        if (p[i + 3] != 0xFB || sector != 1) continue;
+        for (const uint8_t *q = p + i + 4;q < p + i + 4 + SECTOR_SIZE - 2;q++) {
+            if (q[0] == STA_ABSOLUTE && q[1] >= JASMIN_AT && q[2] == 3) return DISK_JASMIN;
+        }
+        break;
+    }
+    return DISK_MICRODISC;
 }
 
-bool KEEPINRAM(DSKIsInterrupting)(void) { return oric.fdc.interrupt && (control & ALLOW_IRQ); }
+static void _MapJasmin(void) { MEMMap(!ramOn && !romOff,!ramOn && romOff); }
 
-uint8_t KEEPINRAM(DSKRead)(int reg,int64_t now) {
+void DSKReset(void) {
+    for (int i = 0;i < FDC_DRIVES;i++) _Save(i);
+    oric.fdc.is1770 = oric.disk == DISK_JASMIN;
+    FDCReset(&oric.fdc);control = 0;
+    ramOn = romOff = false;
+}
+
+void DSKPressBoot(void) {
+    FDCReset(&oric.fdc);
+    ramOn = false;romOff = true;_MapJasmin();
+}
+
+bool KEEPINRAM(DSKIsInterrupting)(void) {
+    return (oric.disk == DISK_JASMIN) ? oric.fdc.request : oric.fdc.interrupt && (control & ALLOW_IRQ);
+}
+
+bool KEEPINRAM(DSKIsAt)(uint8_t a) { return (oric.disk == DISK_JASMIN) ? a >= JASMIN_AT : (a & 0xF0) == MICRODISC_AT; }
+
+uint8_t KEEPINRAM(DSKRead)(uint8_t a,int64_t now) {
+    if (oric.disk == DISK_JASMIN) return (a < JASMIN_SIDE) ? FDCRead(&oric.fdc,a - JASMIN_AT,now) : 0xFF;
+    const int reg = a & 15;
     if (reg < CONTROL) return FDCRead(&oric.fdc,reg,now);
     FDCRun(&oric.fdc,now);
     if (reg < DATA_WANTED) return oric.fdc.interrupt ? 0xFF & ~NOT_WANTED : 0xFF;
     return oric.fdc.request ? 0xFF & ~NOT_WANTED : 0xFF;
 }
 
-void KEEPINRAM(DSKWrite)(int reg,uint8_t d,int64_t now) {
+static void _WriteJasmin(uint8_t a,uint8_t d,int64_t now) {
+    FDC *f = &oric.fdc;
+    if (a < JASMIN_SIDE) { FDCWrite(f,a - JASMIN_AT,d,now);return; }
+    const bool on = d & 1;
+    FDCRun(f,now);
+    if (a == JASMIN_SIDE) f->side = on;
+    else if (a == JASMIN_RUN) {
+        const int drive = f->drive,side = f->side;                                  // (These aren't the controller's own.)
+        if (!on) { FDCReset(f);f->drive = drive;f->side = side; }
+    } else if (a == JASMIN_RAM) { ramOn = on;_MapJasmin(); }
+    else if (a == JASMIN_ROM_OFF) { romOff = on;_MapJasmin(); }
+    else if (on) f->drive = a - JASMIN_DRIVE;                                       // (With none, it stays at the last.)
+}
+
+void KEEPINRAM(DSKWrite)(uint8_t a,uint8_t d,int64_t now) {
+    if (oric.disk == DISK_JASMIN) { _WriteJasmin(a,d,now);return; }
+    const int reg = a & 15;
     if (reg < CONTROL) { FDCWrite(&oric.fdc,reg,d,now);return; }
     if (reg >= DATA_WANTED) return;
     FDCRun(&oric.fdc,now);

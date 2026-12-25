@@ -99,6 +99,15 @@ int main(void) {
     f.sector = 30;
     FDCWrite(&f,0,0x80,now);now += 1000;FDCWrite(&f,0,0xD0,now);
     _Check("Stopping a command",!FDCIsBusy(&f) && !(FDCRead(&f,0,now) & 1) && !f.interrupt);
+    f.is1770 = true;FDCReset(&f);
+    _Check("WD1770 : nothing has turned yet",(FDCRead(&f,0,now) & 0xA0) == 0);
+    _Check("After a restore, the motor is on and up to speed",(_Do(0x00,NULL) & 0xA4) == 0xA4);
+    now += 3000000;
+    _Check("3 seconds later it is off, but says it got there",(FDCRead(&f,0,now) & 0xA0) == 0x20);
+    f.disk[0].isProtected = false;f.track = 5;f.head[0] = 5;f.side = 1;f.sector = 7;
+    _Check("It doesn't compare the side",_Do(0x82,&count) == 0x80 && count == 256);
+    f.drive = 1;
+    _Check("No disk : the sector isn't found",_Do(0x80,NULL) & 0x10);
     printf("WD1793 %s\n",failed ? "FAILED" : "passed");
     return failed != 0;
 }

@@ -1,6 +1,6 @@
 # Installing the Oric Atmos emulator
 
-The emulator runs on the Olimex ESP32-P4-PC board, or on a Windows or Linux PC. Either way you need two things: the emulator itself, and the Oric's ROMs. The ROMs are not included, because they are copyright. The file `roms.md` lists the three you need.
+The emulator runs on the Olimex ESP32-P4-PC board, or on a Windows or Linux PC. Either way you need two things: the emulator itself, and the Oric's ROMs. The ROMs are not included, because they are copyright. The file `roms.md` lists the three you need, and a fourth for Jasmin disks.
 
 ## Installing it on the board
 
@@ -28,7 +28,7 @@ If you build it yourself, the file is `source/oric/build/board/p4/firmware.facto
 
 ### Adding the ROMs
 
-Put the board's SD card in your PC. Create a folder on it called `roms`, and inside that a folder called `oric`. Copy the three ROM files into the `oric` folder, then put the card back in the board and restart it.
+Put the board's SD card in your PC. Create a folder on it called `roms`, and inside that a folder called `oric`. Copy the ROM files into the `oric` folder, then put the card back in the board and restart it.
 
 If a ROM is missing, the screen tells you which one.
 
@@ -50,7 +50,7 @@ There is nothing to install: the emulator runs from its own folder.
 
 1. Unpack the Windows download into a folder, such as `C:\oric`. Keep `oric.exe` and `SDL3.dll` together.
 2. In that folder, create a folder called `roms`, and inside that a folder called `oric`.
-3. Copy the three ROM files into it.
+3. Copy the ROM files into it.
 4. Double-click `oric.exe`. The Oric starts in BASIC.
 
 If the window lists ROMs instead, those files are missing or have the wrong names. Check them against `roms.md`.

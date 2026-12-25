@@ -41,8 +41,6 @@ static int _GetTurbo(void) { return ORIGetTurbo(); }
 static void _SetTurbo(int n) { ORISetTurbo(n != 0); }
 static int _GetOric1(void) { return ORIIsOric1(); }
 static void _SetOric1(int n) { ORISetOric1(n != 0); }
-static int _GetDisk(void) { return ORIHasDisk(); }
-static void _SetDisk(int n) { ORISetDisk(n != 0); }
 static int _GetFast(void) { return TPEGetFast(); }
 static void _SetFast(int n) { TPESetFast(n != 0); }
 static int _GetPrinter(void) { return PRTIsOn(); }
@@ -73,7 +71,7 @@ static const struct {
     void (*set)(int value);
 } settings[] = {
     { "oric1",0,1,_GetOric1,_SetOric1 },
-    { "microdisc",0,1,_GetDisk,_SetDisk },
+    { "microdisc",0,DISK_KINDS - 1,ORIGetDisk,ORISetDisk },                         // None, a Microdisc, or a Jasmin
     { "fasttape",0,1,_GetFast,_SetFast },
     { "display",50,60,SETGetDisplay,SETSetDisplay },
     { "turbo",0,1,_GetTurbo,_SetTurbo },

@@ -16,7 +16,6 @@ It needs the owner's word to use it.
 
 ## Could be added
 
-- The Jasmin disk interface. How many of the 72 disks that a Microdisc can't start are for it isn't known.
 - The Telestrat, and the 16K Oric-1.
 - Attributes changed while a line is being shown.
 - `.wav` files as tapes.

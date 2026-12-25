@@ -126,8 +126,11 @@ static void _ChangeFast(int direction) { TPESetFast(!TPEGetFast()); }
 
 static void _Machine(char *buffer,int size) { snprintf(buffer,size,"%s",ORIIsOric1() ? "Oric-1" : "Oric Atmos"); }
 static void _ChangeMachine(int direction) { ORISetOric1(!ORIIsOric1());_Say("Restart it now"); }
-static void _Microdisc(char *buffer,int size) { snprintf(buffer,size,"%s",ORIHasDisk() ? "Fitted" : "Not fitted"); }
-static void _ChangeMicrodisc(int direction) { ORISetDisk(!ORIHasDisk());_Say("Restart it now"); }
+static void _Interface(char *buffer,int size) {
+    static const char *names[] = { "None","Microdisc","Jasmin" };
+    snprintf(buffer,size,"%s",names[ORIGetDisk()]);
+}
+static void _ChangeInterface(int direction) { ORISetDisk((ORIGetDisk() + direction + DISK_KINDS) % DISK_KINDS);_Say("Restart it now"); }
 
 static void _Joystick(char *buffer,int size) {
     static const char *names[] = { "Cursors, SPACE","IJK","PASE" };
@@ -192,7 +195,7 @@ static const ITEM items[] = {
     { "Rewind",_Position,NULL,_Rewind },
     { "Loading",_Fast,_ChangeFast,NULL },
     { NULL,NULL,NULL,NULL },
-    { "Microdisc",_Microdisc,_ChangeMicrodisc,NULL },
+    { "Disk interface",_Interface,_ChangeInterface,NULL },
     { "Drive A",_DiskA,NULL,_BrowseA },
     { "Drive B",_DiskB,NULL,_BrowseB },
     { "Drive C",_DiskC,NULL,_BrowseC },
@@ -291,7 +294,10 @@ static void _ChooseEntry(void) {
     if (strcmp(e->name,NOTHING_IN) == 0) name[0] = '\0';
     if (!((browsingFor == TAPE) ? TPEInsert(name) : DSKInsert(browsingFor,name))) { _Say("It can't be used");return; }
     settingsChanged = true;browsing = false;
-    if (browsingFor == 0 && name[0] != '\0' && !ORIHasDisk()) { ORISetDisk(true);_Say("The Microdisc is fitted. Restart it"); }
+    if (browsingFor == 0 && name[0] != '\0' && DSKKind(0) != ORIGetDisk()) {
+        ORISetDisk(DSKKind(0));
+        _Say((ORIGetDisk() == DISK_JASMIN) ? "The Jasmin is fitted. Restart it" : "The Microdisc is fitted. Restart it");
+    }
 }
 
 // *******************************************************************************************

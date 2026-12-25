@@ -38,6 +38,19 @@ All were found by disassembling the ROMs.
 
 The addresses are in its ROM. What the bits do is known, and it starts Sedoric 1, 2 and 3. A file was saved with Sedoric 3 and loaded again.
 
+## The Jasmin
+
+| | |
+| --- | --- |
+| $03F4-$03F7 | The WD1770 : status or command, track, sector, data. DRQ interrupts the CPU. INTRQ isn't connected |
+| $03F8 | Bit 0 : side |
+| $03F9 | 0 resets the WD1770 |
+| $03FA | 1 : $C000-$FFFF is RAM |
+| $03FB | 1 : the BASIC ROM is off, and its own is at $F800 |
+| $03FC-$03FF | 1 : choose drive A, B, C, D |
+
+Its ROM uses all of these but the RAM and the side. What those do is from CLK's and MAME's source. The ROM looks at the WD1770's "spun up" bit 2.4 seconds after a restore, when the motor has stopped again, so the bit has to stay. If both $03FA and $03FB are 1, this has RAM, as CLK does ; MAME has the ROM.
+
 ## Joysticks
 
 On the printer's port. Bits 6 and 7 are outputs, and choose the joystick.

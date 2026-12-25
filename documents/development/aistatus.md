@@ -4,7 +4,7 @@ It stands alone : read this first, then `plans.md`, then the document for the pa
 
 ## What it is
 
-An emulator of the Oric Atmos and Oric-1 : a 6502, a ULA, a VIA, an AY-3-8912, a cassette player and a Microdisc. It runs on the Olimex ESP32-P4-PC and, from the same code, on a PC with SDL3. It is C, with Python scripts, in the mould of `/aux/systems/common/reference.md`. `commodore-128` is what it was made from.
+An emulator of the Oric Atmos and Oric-1 : a 6502, a ULA, a VIA, an AY-3-8912, a cassette player, and a Microdisc or a Jasmin. It runs on the Olimex ESP32-P4-PC and, from the same code, on a PC with SDL3. It is C, with Python scripts, in the mould of `/aux/systems/common/reference.md`. `commodore-128` is what it was made from.
 
 ## Where it is now
 
@@ -18,9 +18,9 @@ An emulator of the Oric Atmos and Oric-1 : a 6502, a ULA, a VIA, an AY-3-8912, a
 ## Working rules
 
 - **Keep going, and don't stop to ask.** Questions go in "Put off till later" in `plans.md`. Tick boxes there as things are done.
-- **The board isn't yours.** It is `/dev/ttyACM0`, and is shared. Don't upload to it unless the owner says so for that time. `make compile` is always all right.
+- **The board isn't yours.** It is `/dev/ttyACM0`, and is shared. Don't upload to it unless the owner says so for that time, and ask the other Claude sessions first. `make compile` is always all right.
 - **Never commit ROMs or games.** They are in `build/` and `disks/`, which git ignores. Run `/aux/systems/common/audit.py` before any push.
-- Commit at the end of each stage. There is no remote yet : where it goes is the owner's choice.
+- Commit at the end of each stage, and push it. It is https://github.com/esp32-systems/oric, which is private. GitHub builds each push.
 - Other emulators are read for facts, and run to compare with. Their code is never copied.
 - Don't change the other projects.
 - If something the user can see changes, change its document in the same commit.
