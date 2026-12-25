@@ -1,0 +1,17 @@
+  -atmos -oric1      which machine : an Oric Atmos, or an Oric-1
+  -load <file>       a .tap file (from the PC, not the storage) : loaded, and run if it says so
+  -tape <path>       a .tap file on the storage, for CLOAD
+  -realtape          load at a tape's real speed
+  -a -b -c -d <path> a .dsk file on the storage, in that drive. -a starts from it
+  -disk -nodisk      with a Microdisc disk interface, or without
+  -joystick <n>      what gamepads are : 0 the cursor keys and SPACE, 1 IJK's, 2 PASE's
+  -printer           what is printed goes to /printer.txt on the storage
+  -turbo             the 6502 as fast as it will go
+  -speed <n>         run at n times the speed, 1-16 ; 0 is flat out
+  -frames <n>        run for n frames, then close
+  -screenshot <file> save the display (a PPM file on the PC) when it closes
+  -dump <file>       save all 64K of RAM when it closes
+  -debug             start stopped, in the debugger (Scroll Lock)
+  -type <text>       type this once BASIC is ready. \n is RETURN
+
+Example : oric -load game.tap
