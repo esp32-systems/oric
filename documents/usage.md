@@ -35,6 +35,8 @@ Or choose it for drive A in the menu, then "Restart". A disk interface, a Microd
 
 A Jasmin starts BASIC, and then its disk when its button is pressed. That is done for you after 3 seconds, if there is a disk in drive A. Its DOS's commands start with `!`, as in `!LOAD"NAME"`.
 
+To format a disk with Sedoric, say how big its file is : `INIT B,17,42,D` for 17 sectors, 42 tracks and two sides. With only `INIT B` it may go past the end, and stop with an error.
+
 What a program writes is saved in the `.dsk` file, a second later.
 
 ## Keys

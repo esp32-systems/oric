@@ -8,7 +8,10 @@ From the archive that the owner supplied. None is in the repository. "Played" me
 | Oric Invaders (Arcadia) | Played |
 | Xenon 1 (IJK) | Played. On the board too, by the owner |
 | Zorgon's Revenge (IJK) | As far as choosing a mission |
-| Don't Press 'Q', Galaxion, Ghostman, The Hobbit, Hunchback, Invaders (IJK), Manic Miner, Mr Wimpy, Scuba Dive | Title |
+| Ghostman (French), Hunchback, Mr Wimpy, Scuba Dive | Played |
+| Don't Press 'Q', Galaxion, Invaders (IJK) | Title, and they take answers to their questions |
+| Manic Miner | Title, and as far as asking for the code from its card |
+| The Hobbit | Title |
 | Harrier Attack, The Hobbit, Hunchback, Invaders, Manic Miner, at a tape's real speed (`-realtape`) | Title |
 | La Crypte, Tea For Two, Basic Francais, Oric Toolkit 4, Screen Kit | Title, on an Oric-1. They don't work on an Atmos |
 
@@ -16,6 +19,7 @@ From the archive that the owner supplied. None is in the repository. "Played" me
 | --- | --- |
 | Linker (an `ORICDISK` image) | Title |
 | Pinforic (Sedoric 3) | Starts. A program was saved, and loaded again after a restart. On the board too |
+| A blank disk of 42 tracks, two sides, formatted by Sedoric 3 | All 84 tracks have 17 good sectors. A program was saved on it, and loaded |
 | FT-DOS, and Goog (TDOS), on a Jasmin | Start. A program was saved, and loaded again after a restart. Six commands were typed in MAME too, and the screens were the same. On the board, FT-DOS saved and loaded too. It takes about 12 seconds to start |
 
 ## All of them, by a script

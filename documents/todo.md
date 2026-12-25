@@ -9,12 +9,12 @@ Outstanding work only. A thing is taken out when it is done.
 
 ## On the PC
 
-- Format a whole disk with Sedoric. Only formatting a track has been tested, by `wd1793/test`.
 - Play more of the games. Most have only been seen to start.
-- Run the Windows version. It builds, but hasn't been started on Windows.
+- Play a game with the Windows version. GitHub only starts it, and sees that it asks for its ROMs.
 
 ## Could be added
 
+- A way to make a blank disk, from the menu or `control.py`. Now it needs a `.dsk` file from somewhere else.
 - The Telestrat, and the 16K Oric-1.
 - Attributes changed while a line is being shown.
 - `.wav` files as tapes.
