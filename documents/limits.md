@@ -37,6 +37,7 @@ By `control.py cores`, on 25th December 2026. Every frame was at the right speed
 | BASIC waiting | 1MHz | 15% | 11% : sound is 9%, the picture 2% |
 | Xenon 1 | 1MHz | 16% | |
 | Sedoric, after loading | 1MHz | 27% | |
+| The Telestrat, HyperBasic waiting | 1MHz | 26% | |
 | Turbo, BASIC waiting | **17.35MHz** | 92% | |
 
 ## Measured, on the PC

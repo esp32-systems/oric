@@ -30,7 +30,7 @@ If you build it yourself, the file is `source/oric/build/board/p4/firmware.facto
 
 Put the board's SD card in your PC. Create a folder on it called `roms`, and inside that a folder called `oric`. Copy the ROM files into the `oric` folder, then put the card back in the board and restart it.
 
-If a ROM is missing, the screen tells you which one.
+If a ROM is missing, the screen tells you which one. ROMs are only looked for when it starts, so restart it after adding any.
 
 ### If it doesn't work
 

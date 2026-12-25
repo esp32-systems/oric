@@ -20,7 +20,7 @@ An emulator of the Oric Atmos, Oric-1 and Telestrat : a 6502, a ULA, a VIA, an A
 - **Keep going, and don't stop to ask.** Questions go in "Put off till later" in `plans.md`. Tick boxes there as things are done.
 - **The board isn't yours.** It is `/dev/ttyACM0`, and is shared. Don't upload to it unless the owner says so for that time, and ask the other Claude sessions first. `make compile` is always all right.
 - **Never commit ROMs or games.** They are in `build/` and `disks/`, which git ignores. Run `/aux/systems/common/audit.py` before any push.
-- Commit at the end of each stage, and push it. It is https://github.com/esp32-systems/oric, which is private. GitHub builds each push.
+- Commit at the end of each stage, and push it. It is https://github.com/esp32-systems/oric. GitHub builds each push : `github.md` has that, and how to make a release.
 - Other emulators are read for facts, and run to compare with. Their code is never copied.
 - Don't change the other projects.
 - If something the user can see changes, change its document in the same commit.

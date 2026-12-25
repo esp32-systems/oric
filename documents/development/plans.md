@@ -30,11 +30,11 @@ On 25th December 2026 : "create an emulator for the oric atmos here using the re
 - [x] 11. The rest of the documents
 - [x] 12. The Jasmin
 - [x] 13. Run it on the board. The owner says that the keyboard, video and sound work
-- [x] 14. The Telestrat, which the owner asked for on 25th December 2026
+- [x] 14. The Telestrat, which the owner asked for on 25th December 2026. It works on the board too
+- [ ] 15. A release, v1.0, and then make the repository public. The owner asked for both on 25th December 2026, the second if the release works
 
 ## Put off till later
 
 | Question | What was done meanwhile |
 | --- | --- |
-| Is it to be public ? | It is private, as new ones start |
 | All three ROMs are needed, even for an Atmos with no disk. Is that right ? | It is, as in the other systems. The Jasmin's can be left out |
