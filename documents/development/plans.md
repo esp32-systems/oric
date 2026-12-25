@@ -19,7 +19,7 @@ On 25th December 2026 : "create an emulator for the oric atmos here using the re
 - [x] 1. The first documents, and the repository
 - [x] 2. The framework, renamed. `testdisplay` builds for the PC, and the emulator for the board
 - [x] 3. The CPU, tested
-- [ ] 3a. Its speed on the board
+- [x] 3a. Its speed on the board : 15% of core 0
 - [x] 4. Memory, interrupts and timers, `control.py`, the debugger
 - [x] 5. The picture and the keyboard
 - [x] 6. Tapes, then disks
@@ -29,7 +29,7 @@ On 25th December 2026 : "create an emulator for the oric atmos here using the re
 - [x] 10. Real programs, and comparing with MAME
 - [x] 11. The rest of the documents
 - [x] 12. The Jasmin
-- [ ] 13. Run it on the board. The owner agreed on 25th December 2026, when it is free
+- [x] 13. Run it on the board. The owner says that the keyboard, video and sound work
 
 ## Put off till later
 

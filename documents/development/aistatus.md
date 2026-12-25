@@ -8,11 +8,11 @@ An emulator of the Oric Atmos and Oric-1 : a 6502, a ULA, a VIA, an AY-3-8912, a
 
 ## Where it is now
 
-**It works on the PC. It builds for the board, but has never been run there.** `../validation.md` is what was tried, `tests.md` what checks it, and `../components/` how each part works.
+**It works, on the PC and the board.** `../validation.md` is what was tried, `tests.md` what checks it, and `../components/` how each part works.
 
 ## What to do next
 
-1. Run it on the board, when the owner says so : `../todo.md`.
+1. What is left in `../todo.md`.
 2. Whatever the owner finds.
 
 ## Working rules
@@ -26,6 +26,9 @@ An emulator of the Oric Atmos and Oric-1 : a 6502, a ULA, a VIA, an AY-3-8912, a
 - If something the user can see changes, change its document in the same commit.
 
 ## Traps
+
+- **`/tmp` can be full**, from other sessions' work, and then the compiler stops. `TMPDIR` can be a directory in `build/`.
+- A Jasmin's DOS takes about 12 seconds to start. What is typed before that is lost.
 
 - **`make compile` needs the repository to have a commit.** ESP-IDF asks git for one, and stops if there is none.
 - Check a build's own exit code. In `make ... ; tail log` it is `tail`'s, and that hid a failure once.

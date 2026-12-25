@@ -2,10 +2,6 @@
 
 All as of 25th December 2026.
 
-## It hasn't been run on the board
-
-**It builds for it, and that is all.** Its speed there, sound, USB keys and SD card haven't been tried with this program. The parts that do those are the C128's, and work there.
-
 ## What it hasn't got
 
 - Other disk interfaces than the Microdisc and the Jasmin. A disk for one of those says "No operating system on disc".
@@ -29,6 +25,17 @@ All as of 25th December 2026.
 ## A tape that is a byte short
 
 Many `.tap` files end a byte before their header says. The ROM would wait for that byte for ever, so a 0 is given.
+
+## Measured, on the board
+
+By `control.py cores`, on 25th December 2026. Every frame was at the right speed (50 a second) and was drawn.
+
+| | The CPU | Core 0 | Core 1 |
+| --- | --- | --- | --- |
+| BASIC waiting | 1MHz | 15% | 11% : sound is 9%, the picture 2% |
+| Xenon 1 | 1MHz | 16% | |
+| Sedoric, after loading | 1MHz | 27% | |
+| Turbo, BASIC waiting | **17.35MHz** | 92% | |
 
 ## Measured, on the PC
 

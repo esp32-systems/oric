@@ -1,12 +1,12 @@
 # Programs that were tried
 
-From the archive that the owner supplied. None is in the repository. "Played" means that it was got into play, and answered its keys. "Title" is only that its first screens are right. All on the PC, on 25th December 2026.
+From the archive that the owner supplied. None is in the repository. "Played" means that it was got into play, and answered its keys. "Title" is only that its first screens are right. All on 25th December 2026, and on the PC unless it says so.
 
 | Tape | Result |
 | --- | --- |
 | Harrier Attack (Durell) | Played |
 | Oric Invaders (Arcadia) | Played |
-| Xenon 1 (IJK) | Played |
+| Xenon 1 (IJK) | Played. On the board too, by the owner |
 | Zorgon's Revenge (IJK) | As far as choosing a mission |
 | Don't Press 'Q', Galaxion, Ghostman, The Hobbit, Hunchback, Invaders (IJK), Manic Miner, Mr Wimpy, Scuba Dive | Title |
 | Harrier Attack, The Hobbit, Hunchback, Invaders, Manic Miner, at a tape's real speed (`-realtape`) | Title |
@@ -15,8 +15,8 @@ From the archive that the owner supplied. None is in the repository. "Played" me
 | Disk | Result |
 | --- | --- |
 | Linker (an `ORICDISK` image) | Title |
-| Pinforic (Sedoric 3) | Starts. A program was saved, and loaded again after a restart |
-| FT-DOS, and Goog (TDOS), on a Jasmin | Start. A program was saved, and loaded again after a restart. Six commands were typed in MAME too, and the screens were the same |
+| Pinforic (Sedoric 3) | Starts. A program was saved, and loaded again after a restart. On the board too |
+| FT-DOS, and Goog (TDOS), on a Jasmin | Start. A program was saved, and loaded again after a restart. Six commands were typed in MAME too, and the screens were the same. On the board, FT-DOS saved and loaded too. It takes about 12 seconds to start |
 
 ## All of them, by a script
 

@@ -4,9 +4,8 @@ Outstanding work only. A thing is taken out when it is done.
 
 ## On the board
 
-It needs the owner's word to use it.
-
-- Run it : speed (`control.py cores`), turbo, sound, USB keys and gamepads, the SD card, and saving to a disk image.
+- Gamepads haven't been tried.
+- The Oric-1, `-realtape` and the printer haven't been tried there, only on the PC.
 
 ## On the PC
 
