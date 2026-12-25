@@ -235,7 +235,7 @@ class Storage:
 FRAME_RATE = 1000000 / (312 * 64)                                               # 50.08 frames a second
 
 REGISTERS = ["A","X","Y","S","P","PC"]
-MACHINES = { "atmos":"0","oric1":"1" }
+MACHINES = { "atmos":"0","oric1":"1","telestrat":"2" }
 
 #
 #       Keys, by name, as their USB codes. SHIFT, CTRL, ALT and WIN are bits of a byte.
@@ -456,7 +456,7 @@ def Main():
   mkdir <dir>                   make a directory
   roms [local dir]              put the ROMs in /roms/oric (from build/roms/oric)
 
-  reset [atmos | oric1] [disk | jasmin | nodisk]   turn it off and on, perhaps as another machine
+  reset [atmos | oric1 | telestrat] [disk | jasmin | nodisk]   turn it off and on, perhaps as another machine
   sound                         what was played in the last 10ms
   turbo [n]                     the 6502's (0 or 1)
   tape [name | -]               what tape is in, or change it (- for none)
@@ -552,9 +552,9 @@ def Run(link,words,args):
         Need(words,1,1,"mkdir <dir>")
         storage.MakeDirectory(words[0])
     elif command == "reset":
-        Need(words,0,2,"reset [atmos | oric1] [disk | jasmin | nodisk]")
+        Need(words,0,2,"reset [atmos | oric1 | telestrat] [disk | jasmin | nodisk]")
         for w in words:
-            if w not in ("atmos","oric1","disk","jasmin","nodisk"): raise ControlError("reset [atmos | oric1] [disk | jasmin | nodisk]")
+            if w not in ("atmos","oric1","telestrat","disk","jasmin","nodisk"): raise ControlError("reset [atmos | oric1 | telestrat] [disk | jasmin | nodisk]")
         if words:
             oric1 = MACHINES.get(words[0],"0")
             link.Command("RESET",oric1,"1" if "disk" in words else "2" if "jasmin" in words else "0")

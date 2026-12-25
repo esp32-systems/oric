@@ -1,6 +1,6 @@
 # Installing the Oric Atmos emulator
 
-The emulator runs on the Olimex ESP32-P4-PC board, or on a Windows or Linux PC. Either way you need two things: the emulator itself, and the Oric's ROMs. The ROMs are not included, because they are copyright. The file `roms.md` lists the three you need, and a fourth for Jasmin disks.
+The emulator runs on the Olimex ESP32-P4-PC board, or on a Windows or Linux PC. Either way you need two things: the emulator itself, and the Oric's ROMs. The ROMs are not included, because they are copyright. The file `roms.md` lists the three you need, and more for Jasmin disks and the Telestrat.
 
 ## Installing it on the board
 

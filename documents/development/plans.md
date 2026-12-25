@@ -30,6 +30,7 @@ On 25th December 2026 : "create an emulator for the oric atmos here using the re
 - [x] 11. The rest of the documents
 - [x] 12. The Jasmin
 - [x] 13. Run it on the board. The owner says that the keyboard, video and sound work
+- [x] 14. The Telestrat, which the owner asked for on 25th December 2026
 
 ## Put off till later
 

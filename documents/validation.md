@@ -20,6 +20,7 @@ From the archive that the owner supplied. None is in the repository. "Played" me
 | Linker (an `ORICDISK` image) | Title |
 | Pinforic (Sedoric 3) | Starts. A program was saved, and loaded again after a restart. On the board too |
 | A blank disk of 42 tracks, two sides, formatted by Sedoric 3 | All 84 tracks have 17 good sectors. A program was saved on it, and loaded |
+| Three STRATSED disks, on a Telestrat | Start. HyperBasic ran a program, saved it, and loaded it after a restart. One was compared with MAME : the same, to the end |
 | FT-DOS, and Goog (TDOS), on a Jasmin | Start. A program was saved, and loaded again after a restart. Six commands were typed in MAME too, and the screens were the same. On the board, FT-DOS saved and loaded too. It takes about 12 seconds to start |
 
 ## All of them, by a script

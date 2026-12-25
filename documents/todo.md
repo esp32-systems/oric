@@ -4,7 +4,7 @@ Outstanding work only. A thing is taken out when it is done.
 
 ## On the board
 
-- The Oric-1, `-realtape` and the printer haven't been tried there, only on the PC.
+- The Telestrat, the Oric-1, `-realtape` and the printer haven't been tried there, only on the PC.
 
 ## On the PC
 
@@ -14,7 +14,8 @@ Outstanding work only. A thing is taken out when it is done.
 ## Could be added
 
 - A way to make a blank disk, from the menu or `control.py`. Now it needs a `.dsk` file from somewhere else.
-- The Telestrat, and the 16K Oric-1.
+- The 16K Oric-1.
+- Something on the Telestrat's serial port, and its other cartridges (TeleForth and Stratoric are among the tapes supplied).
 - Attributes changed while a line is being shown.
 - `.wav` files as tapes.
 - Reading joysticks through a real game that uses IJK's or PASE's interface.

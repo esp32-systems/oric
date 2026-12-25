@@ -1,6 +1,6 @@
 # ROMs
 
-The Oric needs three. A fourth is only for disks that need a Jasmin. None is in the repository, or built in.
+The Oric needs three. The others are only for a Jasmin or a Telestrat. None is in the repository, or built in.
 
 ## Where they go
 
@@ -19,7 +19,16 @@ The Oric needs three. A fourth is only for disks that need a Jasmin. None is in 
 | `microdis.rom` | 8192 | The Microdisc's | `1b82882eeaddba463e3f89218fd9eb30147345e540bbccf96bf30c14d2e45941` |
 | `jasmin.rom` | 2048 | The Jasmin's. **It can be left out**, and then there is no Jasmin | `60d9aaaa7e787080779acbf8ad7af81fe9b8851af5e395c2f3bf10c114a76a23` |
 
-The names are MAME's. The sums are of the files that the owner supplied, on 25th December 2026. MAME lists all four with the same CRC-32s as these have.
+These four are only for a Telestrat, and any can be left out :
+
+| File | Bytes | What it is | SHA-256 |
+| --- | --- | --- | --- |
+| `telmon24.rom` | 16384 | TeleMon 2.4. **Without it there is no Telestrat** | `0ed991887342fba9e4b71668ff4c14ed93c2b3a19b4874dd0282404a1c442094` |
+| `hyperbas.rom` | 16384 | HyperBasic 2.0b | `08eaf63a55a7659a6da7c91cf4a57bb0e2e21ff856d0957928605aa5feed09c6` |
+| `teleass.rom` | 16384 | TeleAss 1.0a, an assembler | `49921a9f932f7ecc2947b9b08f0451a393dc48f55317209c44338dc8bcf227ee` |
+| `telmatic.rom` | 8192 | TeleMatic 2.0b, for a Minitel | `f213042b9b166b443b8a5a336a325ba4a2ae9482db369754932a7b3c802ed980` |
+
+The names are MAME's. The sums are of the files that the owner supplied, on 25th December 2026. MAME lists all eight with the same CRC-32s as these have.
 
 ## Getting them
 
@@ -34,4 +43,4 @@ python3 source/scripts/getroms.py <zip file or directory>
 
 ## May they be published?
 
-No. The BASIC is Tangerine's and Microsoft's, and the Microdisc's is Oric International's. The Jasmin's is Tran's. Nothing was found that allows it.
+No. The BASIC is Tangerine's and Microsoft's, and the Microdisc's and the Telestrat's are Oric International's. The Jasmin's is Tran's. Nothing was found that allows it.

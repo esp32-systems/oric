@@ -122,6 +122,7 @@ static void _PressTyped(void) {
 
 void KEYSetPad(int n,uint8_t bits) { pads[n & 1] = bits; }
 void KEYHoldPad(int n,uint8_t bits) { held[n & 1] = bits; }
+uint8_t KEYGetPad(int n) { return pads[n] | held[n]; }
 void KEYSetJoystick(int kind) { joystick = kind; }
 int KEYGetJoystick(void) { return joystick; }
 bool KEEPINRAM(KEYIsJoystick)(void) { return joystick == JOYSTICK_IJK || joystick == JOYSTICK_PASE; }
@@ -129,7 +130,7 @@ bool KEEPINRAM(KEYIsJoystick)(void) { return joystick == JOYSTICK_IJK || joystic
 void KEYUpdate(void) {
     memset(matrix,0,sizeof(matrix));
     for (unsigned i = 0;i < sizeof(keyMap) / 2;i++) if (KBDIsUSBKeyDown(keyMap[i][0])) _Press(keyMap[i][1]);
-    if (!KEYIsJoystick()) {
+    if (!KEYIsJoystick() && oric.machine != MACHINE_TELESTRAT) {                    // (That has its own ports for them.)
         static const uint8_t cursors[] = { 0x43,0x46,0x45,0x47,0x40 };              // In the order of the pad's bits
         static const uint8_t leftDown[] = { 0x43,0x47,0x45,0x46,0x40 };             // Right is DOWN, which is beside LEFT on an Oric (Xenon 1)
         const uint8_t *keys = (joystick == JOYSTICK_KEYS) ? cursors : leftDown;

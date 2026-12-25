@@ -51,15 +51,15 @@ static VIA via;
 static int64_t clock = 0,lineStart = 0,frameStart = 0;
 static int budget = 0,over = 0,rate = 1;                                            // CPU cycles asked for, left from last time, and in each cycle
 static bool running = false;                                                        // The CPU is
-static bool isOric1 = false,wantsOric1 = false;
+static int wantsMachine = MACHINE_ATMOS;
 static int wantsDisk = DISK_NONE,sinceReset = 0;                                    // Frames
 static int turboRate = TURBO_LEAST;
 static bool turbo = false;
 static bool wasStrobe = true;
 static int64_t strobeAt = 0;                                                        // When it went low
 
-void ORISetOric1(bool on) { wantsOric1 = on; }
-bool ORIIsOric1(void) { return wantsOric1; }
+void ORISetMachine(int m) { wantsMachine = (m >= 0 && m < MACHINES) ? m : MACHINE_ATMOS; }
+int ORIGetMachine(void) { return wantsMachine; }
 void ORISetDisk(int kind) { wantsDisk = (kind >= 0 && kind < DISK_KINDS) ? kind : DISK_NONE; }
 int ORIGetDisk(void) { return wantsDisk; }
 int64_t KEEPINRAM(ORIClock)(void) { return clock; }
@@ -101,7 +101,8 @@ static inline int64_t _Now(int left) {
 }
 
 static void KEEPINRAM(_CheckInterrupt)(int64_t now) {
-    M65SetIRQ(&cpu6502,VIAInterrupt(&via,now) || (oric.disk != DISK_NONE && DSKIsInterrupting()));
+    M65SetIRQ(&cpu6502,VIAInterrupt(&via,now) || (oric.disk != DISK_NONE && DSKIsInterrupting()) ||
+                       (oric.machine == MACHINE_TELESTRAT && TELIsInterrupting(now)));
 }
 
 /**
@@ -138,9 +139,12 @@ static void KEEPINRAM(_Outputs)(int64_t now) {
 }
 
 uint8_t KEEPINRAM(ORIReadChip)(uint16_t a,int left) {
+    static uint8_t bus = 0;
+    if (a >= ORIC_ROM_AT) return bus += 0x35;                                       // An empty bank. TeleMon knows one as it doesn't read the same twice.
     const int64_t now = _Now(left);
-    if (oric.disk != DISK_NONE && DSKIsAt(a)) {
-        const uint8_t d = DSKRead(a,now);
+    const bool isTelestrat = oric.machine == MACHINE_TELESTRAT && TELIsAt(a);
+    if (isTelestrat || (oric.disk != DISK_NONE && DSKIsAt(a))) {
+        const uint8_t d = isTelestrat ? TELRead(a,now) : DSKRead(a,now);
         _CheckInterrupt(now);M65Stop(&cpu6502);
         return d;
     }
@@ -152,7 +156,8 @@ uint8_t KEEPINRAM(ORIReadChip)(uint16_t a,int left) {
 
 void KEEPINRAM(ORIWriteChip)(uint16_t a,uint8_t d,int left) {
     const int64_t now = _Now(left);
-    if (oric.disk != DISK_NONE && DSKIsAt(a)) DSKWrite(a,d,now);
+    if (oric.machine == MACHINE_TELESTRAT && TELIsAt(a)) TELWrite(a,d,now);
+    else if (oric.disk != DISK_NONE && DSKIsAt(a)) DSKWrite(a,d,now);
     else {
         const int reg = a & 15;
         TPERun(now);
@@ -189,6 +194,7 @@ static void KEEPINRAM(_RunTo)(int64_t to) {
         if (viaNext != 0 && clock + viaNext < next) next = clock + viaNext;
         if (TPENext() < next) next = TPENext();
         if (oric.disk != DISK_NONE && FDCNext(&oric.fdc) < next) next = FDCNext(&oric.fdc);
+        if (oric.machine == MACHINE_TELESTRAT && TELNext(clock) < next) next = TELNext(clock);
         if (next <= clock) next = clock + 1;
         budget = (int)(next - clock) * rate - over;
         running = true;
@@ -228,7 +234,7 @@ void KEEPINRAM(ORIRunFrame)(bool draw) {
     if (now != rate) { rate = now;over = 0; }
     KEYUpdate();
     _Outputs(clock);
-    if (KEYIsNMI() && !wasNMI) ORIPressNMI();
+    if (KEYIsNMI() && !wasNMI && oric.machine != MACHINE_TELESTRAT) ORIPressNMI();  // (It hasn't got the button.)
     wasNMI = KEYIsNMI();
     frameStart = lineStart;
     const bool is60 = ULAIs60Hz(&oric.ula);
@@ -248,12 +254,16 @@ void KEEPINRAM(ORIRunFrame)(bool draw) {
 }
 
 void ORIReset(void) {
-    if (isOric1 != wantsOric1 || MEMGetROM() == NULL) { isOric1 = wantsOric1;MEMUseROM(isOric1);TPESetTraps(); }
+    if (wantsMachine == MACHINE_TELESTRAT && !MEMHasTelestrat()) { LOG("There is no telmon24.rom, so no Telestrat");wantsMachine = MACHINE_ATMOS; }
+    if (oric.machine != wantsMachine || !MEMHasROM()) { oric.machine = wantsMachine;MEMUseROM(oric.machine);TPESetTraps(); }
+    const bool isTelestrat = oric.machine == MACHINE_TELESTRAT;
     if (wantsDisk == DISK_JASMIN && !MEMHasJasmin()) { LOG("There is no jasmin.rom, so no Jasmin");wantsDisk = DISK_NONE; }
-    oric.disk = wantsDisk;sinceReset = 0;
+    oric.disk = isTelestrat ? DISK_MICRODISC : wantsDisk;                           // (A Telestrat's is built in.)
+    sinceReset = 0;
     MEMReset();
     MEMUseEPROM(oric.disk == DISK_JASMIN);
     MEMMap(oric.disk != DISK_MICRODISC,oric.disk == DISK_MICRODISC);
+    if (isTelestrat) TELReset(clock);
     VIAReset(&via,clock);
     ULAReset(&oric.ula);
     AYReset(&oric.ay);oric.ayRegister = -1;
@@ -275,4 +285,8 @@ bool ORIInitialise(void) { return MEMInitialise() && VIDInitialise(); }
  *
  * @param[in]  roms  They are in ORICROM's order, and stay where they are
  */
-void ORISetROMs(const ROMFILE *roms) { MEMSetROMs(roms[ROM_ATMOS].data,roms[ROM_ORIC1].data,roms[ROM_MICRODISC].data,roms[ROM_JASMIN].data); }
+void ORISetROMs(const ROMFILE *roms) {
+    const uint8_t *data[ORIC_ROMS];
+    for (int i = 0;i < ORIC_ROMS;i++) data[i] = roms[i].data;
+    MEMSetROMs(data);
+}

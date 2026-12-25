@@ -5,7 +5,8 @@ All as of 25th December 2026.
 ## What it hasn't got
 
 - Other disk interfaces than the Microdisc and the Jasmin. A disk for one of those says "No operating system on disc".
-- The Telestrat, and the 16K Oric-1.
+- The 16K Oric-1.
+- The Telestrat's serial port and Minitel : what is sent goes nowhere, and nothing comes. Other cartridges than its usual four.
 - Saving to a tape at the slow speed as it would sound. `CSAVE` is always caught.
 
 ## Where it differs from a real one
@@ -20,6 +21,7 @@ All as of 25th December 2026.
 - Turbo makes only the CPU faster. A program that times itself by counting instructions goes wrong.
 - On a 60Hz display one frame in five is shown twice, as the Oric's are 50 a second. "Display" in the board's menu makes it 50Hz, if the monitor can.
 - The AY-3-8912's port B isn't on its pins, so it is only a register.
+- A Telestrat says that it has drives A to D, as all four are always there.
 - Which joystick pins are which came from cc65's drivers, and memory. No game that uses IJK's or PASE's was tried.
 
 ## A tape that is a byte short

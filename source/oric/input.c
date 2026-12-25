@@ -62,7 +62,8 @@ void INPRestart(void) { free(toType);toType = NULL;ORIReset(); }
 
 void INPLoadTape(void) {
     TPERewind();
-    ORISetDisk(DISK_NONE);                                                              // With one, it would want a disk.
+    ORISetDisk(DISK_NONE);                                                          // With one, it would want a disk.
+    if (ORIGetMachine() == MACHINE_TELESTRAT) ORISetMachine(MACHINE_ATMOS);         // (So would that.)
     INPRestart();
     INPTypeWhenReady("CLOAD\"\"\\n");
 }

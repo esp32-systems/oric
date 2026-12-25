@@ -35,7 +35,7 @@
 //      POKE <address> <data>
 //      CHIPS                       OK <data> : the VIA's 16 registers, then the AY-3-8912's
 //      NMI                         Press the reset button underneath
-//      RESET [<Oric-1>] [<disk>]   OK <n> <n> : turn it off and on, as an Oric-1 (1) or Atmos (0), and with a
+//      RESET [<machine>] [<disk>]  OK <n> <n> : turn it off and on, as an Atmos (0), Oric-1 (1) or Telestrat (2), and with a
 //                                  Microdisc (1), a Jasmin (2) or neither
 //      TURBO [<n>]                 OK <n> : the 6502's, 0 or 1
 //      TYPE <text>                 Type it. $81 to $9A are CTRL and a letter
@@ -390,11 +390,11 @@ static void _Run(void) {
 }
 
 static void _Reset(void) {
-    uint32_t oric1,disk;
-    if (_Number(1,&oric1)) ORISetOric1(oric1 != 0);
+    uint32_t machine,disk;
+    if (_Number(1,&machine)) ORISetMachine(machine);
     if (_Number(2,&disk)) ORISetDisk(disk);
     ORIReset();
-    _Reply("OK");_AddText(" %X",ORIIsOric1());_AddText(" %X",ORIGetDisk());
+    _Reply("OK");_AddText(" %X",ORIGetMachine());_AddText(" %X",ORIGetDisk());
 }
 
 static void _Disk(void) {

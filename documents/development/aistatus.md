@@ -4,7 +4,7 @@ It stands alone : read this first, then `plans.md`, then the document for the pa
 
 ## What it is
 
-An emulator of the Oric Atmos and Oric-1 : a 6502, a ULA, a VIA, an AY-3-8912, a cassette player, and a Microdisc or a Jasmin. It runs on the Olimex ESP32-P4-PC and, from the same code, on a PC with SDL3. It is C, with Python scripts, in the mould of `/aux/systems/common/reference.md`. `commodore-128` is what it was made from.
+An emulator of the Oric Atmos, Oric-1 and Telestrat : a 6502, a ULA, a VIA, an AY-3-8912, a cassette player, and a Microdisc or a Jasmin. It runs on the Olimex ESP32-P4-PC and, from the same code, on a PC with SDL3. It is C, with Python scripts, in the mould of `/aux/systems/common/reference.md`. `commodore-128` is what it was made from.
 
 ## Where it is now
 

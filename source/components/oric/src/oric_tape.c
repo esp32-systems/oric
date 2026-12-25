@@ -74,7 +74,7 @@ static void *_Allocate(int size) {
  * @brief      Put the traps in the ROM, that has just been copied.
  */
 void TPESetTraps(void) {
-    now = &routines[MEMIsOric1()];
+    now = &routines[oric.machine == MACHINE_ORIC1];
     MEMTrap(now->put);
     if (fast) { MEMTrap(now->sync);MEMTrap(now->byte); }
 }
@@ -82,8 +82,8 @@ void TPESetTraps(void) {
 void TPESetFast(bool on) {
     if (on == fast) return;
     fast = on;
-    if (MEMGetROM() == NULL) return;                                                // (It is before the machine has started.)
-    MEMUseROM(MEMIsOric1());TPESetTraps();
+    if (!MEMHasROM() || oric.machine == MACHINE_TELESTRAT) return;                  // (It may be before the machine has started.)
+    MEMUseROM(oric.machine);TPESetTraps();
 }
 
 bool TPEInsertData(const char *name,uint8_t *d,int size) {
@@ -167,7 +167,7 @@ void KEEPINRAM(TPESetMotor)(bool on,int64_t t) {
  */
 bool TPETrapped(void) {
     const uint16_t pc = cpu6502.pc;
-    if (!oricMemory.isROMOn) return false;
+    if (!oricMemory.isROMOn || oric.machine == MACHINE_TELESTRAT) return false;
     if (pc == now->put) {
         _Put(cpu6502.a);
         cpu6502.pc = now->putEnd;cpu6502.a = cpu6502.x;                             // (As it ends, with them both back from the stack.)

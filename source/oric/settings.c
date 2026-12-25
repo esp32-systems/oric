@@ -39,8 +39,6 @@ void SETSetVolume(int percent) { volume = percent;SNDSetVolume(percent); }
 
 static int _GetTurbo(void) { return ORIGetTurbo(); }
 static void _SetTurbo(int n) { ORISetTurbo(n != 0); }
-static int _GetOric1(void) { return ORIIsOric1(); }
-static void _SetOric1(int n) { ORISetOric1(n != 0); }
 static int _GetFast(void) { return TPEGetFast(); }
 static void _SetFast(int n) { TPESetFast(n != 0); }
 static int _GetPrinter(void) { return PRTIsOn(); }
@@ -70,7 +68,7 @@ static const struct {
     int (*get)(void);
     void (*set)(int value);
 } settings[] = {
-    { "oric1",0,1,_GetOric1,_SetOric1 },
+    { "machine",0,MACHINES - 1,ORIGetMachine,ORISetMachine },
     { "microdisc",0,DISK_KINDS - 1,ORIGetDisk,ORISetDisk },                         // None, a Microdisc, or a Jasmin
     { "fasttape",0,1,_GetFast,_SetFast },
     { "display",50,60,SETGetDisplay,SETSetDisplay },

@@ -124,11 +124,14 @@ static void _Rewind(void) { TPERewind(); }
 static void _Fast(char *buffer,int size) { snprintf(buffer,size,"%s",TPEGetFast() ? "Quick" : "As a real tape"); }
 static void _ChangeFast(int direction) { TPESetFast(!TPEGetFast()); }
 
-static void _Machine(char *buffer,int size) { snprintf(buffer,size,"%s",ORIIsOric1() ? "Oric-1" : "Oric Atmos"); }
-static void _ChangeMachine(int direction) { ORISetOric1(!ORIIsOric1());_Say("Restart it now"); }
+static void _Machine(char *buffer,int size) {
+    static const char *names[] = { "Oric Atmos","Oric-1","Telestrat" };
+    snprintf(buffer,size,"%s",names[ORIGetMachine()]);
+}
+static void _ChangeMachine(int direction) { ORISetMachine((ORIGetMachine() + direction + MACHINES) % MACHINES);_Say("Restart it now"); }
 static void _Interface(char *buffer,int size) {
     static const char *names[] = { "None","Microdisc","Jasmin" };
-    snprintf(buffer,size,"%s",names[ORIGetDisk()]);
+    snprintf(buffer,size,"%s",(ORIGetMachine() == MACHINE_TELESTRAT) ? "Built in" : names[ORIGetDisk()]);
 }
 static void _ChangeInterface(int direction) { ORISetDisk((ORIGetDisk() + direction + DISK_KINDS) % DISK_KINDS);_Say("Restart it now"); }
 
@@ -294,7 +297,7 @@ static void _ChooseEntry(void) {
     if (strcmp(e->name,NOTHING_IN) == 0) name[0] = '\0';
     if (!((browsingFor == TAPE) ? TPEInsert(name) : DSKInsert(browsingFor,name))) { _Say("It can't be used");return; }
     settingsChanged = true;browsing = false;
-    if (browsingFor == 0 && name[0] != '\0' && DSKKind(0) != ORIGetDisk()) {
+    if (browsingFor == 0 && name[0] != '\0' && DSKKind(0) != ORIGetDisk() && ORIGetMachine() != MACHINE_TELESTRAT) {
         ORISetDisk(DSKKind(0));
         _Say((ORIGetDisk() == DISK_JASMIN) ? "The Jasmin is fitted. Restart it" : "The Microdisc is fitted. Restart it");
     }

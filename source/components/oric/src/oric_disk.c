@@ -267,5 +267,5 @@ void KEEPINRAM(DSKWrite)(uint8_t a,uint8_t d,int64_t now) {
     const uint8_t changed = control ^ d;
     control = d;
     oric.fdc.drive = (d >> 5) & 3;oric.fdc.side = (d & SIDE) != 0;
-    if (changed & (ROM_ON | EPROM_OFF)) MEMMap((d & ROM_ON) != 0,!(d & EPROM_OFF));
+    if ((changed & (ROM_ON | EPROM_OFF)) && oric.machine != MACHINE_TELESTRAT) MEMMap((d & ROM_ON) != 0,!(d & EPROM_OFF));
 }

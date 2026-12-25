@@ -11,7 +11,7 @@
 //
 //      In the runtime, these options can be given (help.txt has them too) :
 //
-//          -atmos -oric1       Which machine
+//          -atmos -oric1 -telestrat   Which machine
 //          -load <file>        A .tap file (from the PC, not the storage) : loaded, and run if it says so
 //          -tape <path>        A .tap file on the storage
 //          -realtape           Load at a tape's real speed
@@ -48,7 +48,9 @@
 
 static ROMFILE roms[ORIC_ROMS + 1] = {                                              // In ORICROM's order
     { "basic11b.rom",ORIC_ROM_SIZE },{ "basic10.rom",ORIC_ROM_SIZE },{ "microdis.rom",ORIC_EPROM_SIZE },
-    { "jasmin.rom",ORIC_JASMIN_SIZE,true },{ NULL }
+    { "jasmin.rom",ORIC_JASMIN_SIZE,true },
+    { "telmon24.rom",ORIC_ROM_SIZE,true },{ "hyperbas.rom",ORIC_ROM_SIZE,true },{ "teleass.rom",ORIC_ROM_SIZE,true },
+    { "telmatic.rom",TELEMATIC_SIZE,true },{ NULL }
 };
 
 static int speed = -1;
@@ -58,8 +60,9 @@ static const char *pictureFile = NULL,*dumpFile = NULL,*typeText = NULL,*loadFil
 static void _Options(void) {
     for (int i = 0;i < COMArgumentCount();i++) {
         const char *option = COMArgument(i),*value = COMArgument(i + 1);
-        if (strcmp(option,"-atmos") == 0) ORISetOric1(false);
-        if (strcmp(option,"-oric1") == 0) ORISetOric1(true);
+        if (strcmp(option,"-atmos") == 0) ORISetMachine(MACHINE_ATMOS);
+        if (strcmp(option,"-oric1") == 0) ORISetMachine(MACHINE_ORIC1);
+        if (strcmp(option,"-telestrat") == 0) ORISetMachine(MACHINE_TELESTRAT);
         if (strcmp(option,"-disk") == 0) ORISetDisk(DISK_MICRODISC);
         if (strcmp(option,"-jasmin") == 0) ORISetDisk(DISK_JASMIN);
         if (strcmp(option,"-nodisk") == 0) ORISetDisk(DISK_NONE);
@@ -120,7 +123,7 @@ static bool _Load(void) {
 }
 
 #ifdef CPU_DEBUGGER
-static uint8_t _ReadPage(int page,uint16_t a) { return (page == 0) ? oricMemory.ram[a] : MEMGetROM()[a & (ORIC_ROM_SIZE - 1)]; }
+static uint8_t _ReadPage(int page,uint16_t a) { return (page == 0) ? oricMemory.ram[a] : MEMReadROM(a); }
 
 /**
  * @brief      The machine's own part of the debugger's screen. Cycles are since the frame began.

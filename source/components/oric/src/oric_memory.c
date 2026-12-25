@@ -17,6 +17,8 @@
 //          $C000-$FFFF     The ROM. A disk interface can make it RAM, with its own EPROM at the
 //                          top ($E000 for the Microdisc, $F800 for the Jasmin) or not.
 //
+//      A Telestrat has eight banks there, which are RAM and cartridges.
+//
 //      A trap is a JAM instruction put in the ROM's copy. The debugger and so on are shown the ROM as it was.
 //
 
@@ -42,7 +44,10 @@ M65STATE cpu6502;
 static const uint8_t *readPage[PAGES];                                              // NULL : the chips
 static uint8_t *writePage[PAGES];
 static uint8_t nowhere[PAGES];                                                      // Where writes to the ROM go
-static const uint8_t *romAtmos,*romOric1,*romMicrodisc,*romJasmin,*eprom,*romNow;
+#define BANKS           (8)
+
+static const uint8_t *rom[ORIC_ROMS],*eprom,*romNow;
+static uint16_t romMask = ORIC_ROM_SIZE - 1;                                        // TeleMatic's is 8K, so it is there twice
 static int epromPage = MICRODISC_PAGE;
 
 bool MEMInitialise(void) {
@@ -55,18 +60,19 @@ bool MEMInitialise(void) {
     return oricMemory.ram != NULL && oricMemory.rom != NULL;
 }
 
-void MEMSetROMs(const uint8_t *atmos,const uint8_t *oric1,const uint8_t *microdisc,const uint8_t *jasmin) {
-    romAtmos = atmos;romOric1 = oric1;romMicrodisc = microdisc;romJasmin = jasmin;
-}
-bool MEMHasJasmin(void) { return romJasmin != NULL; }
-void MEMUseEPROM(bool isJasmin) { eprom = isJasmin ? romJasmin : romMicrodisc;epromPage = isJasmin ? JASMIN_PAGE : MICRODISC_PAGE; }
+void MEMSetROMs(const uint8_t *const *roms) { memcpy(rom,roms,sizeof(rom)); }
+bool MEMHasJasmin(void) { return rom[ROM_JASMIN] != NULL; }
+void MEMUseEPROM(bool isJasmin) { eprom = rom[isJasmin ? ROM_JASMIN : ROM_MICRODISC];epromPage = isJasmin ? JASMIN_PAGE : MICRODISC_PAGE; }
 
-void MEMUseROM(bool isOric1) {
-    romNow = isOric1 ? romOric1 : romAtmos;
+bool MEMHasTelestrat(void) { return rom[ROM_TELEMON] != NULL; }
+
+void MEMUseROM(int machine) {
+    if (machine == MACHINE_TELESTRAT) { MEMUseBank(BANKS - 1);return; }
+    romNow = rom[(machine == MACHINE_ORIC1) ? ROM_ORIC1 : ROM_ATMOS];romMask = ORIC_ROM_SIZE - 1;
     memcpy(oricMemory.rom,romNow,ORIC_ROM_SIZE);
 }
-const uint8_t *MEMGetROM(void) { return romNow; }
-bool MEMIsOric1(void) { return romNow == romOric1; }
+bool MEMHasROM(void) { return romNow != NULL; }
+uint8_t MEMReadROM(uint16_t a) { return romNow[a & romMask]; }
 void MEMTrap(uint16_t address) { oricMemory.rom[address - ORIC_ROM_AT] = JAM; }
 
 /**
@@ -83,12 +89,27 @@ void MEMMap(bool isROMOn,bool isEPROMOn) {
     }
 }
 
+/**
+ * @brief      A Telestrat's cartridges are read from where they were loaded. Where there is none, nothing drives the bus, and
+ *             reading it is left to ORIReadChip().
+ */
+void KEEPINRAM(MEMUseBank)(int bank) {
+    static const int8_t inBank[BANKS] = { -1,-1,-1,-1,ROM_TELEMATIC,ROM_TELEASS,ROM_HYPERBASIC,ROM_TELEMON };
+    const uint8_t *data = (inBank[bank] < 0) ? NULL : rom[inBank[bank]];
+    oricMemory.isROMOn = data != NULL;oricMemory.isEPROMOn = false;oricMemory.bank = bank;
+    if (data != NULL) { romNow = data;romMask = (inBank[bank] == ROM_TELEMATIC) ? TELEMATIC_SIZE - 1 : ORIC_ROM_SIZE - 1; }
+    for (int p = ROM_PAGE;p < PAGES;p++) {
+        writePage[p] = (bank == 0) ? oricMemory.ram + p * 256 : nowhere;
+        readPage[p] = (bank == 0) ? writePage[p] : (data == NULL) ? NULL : data + ((p * 256) & romMask);
+    }
+}
+
 void MEMReset(void) {
     for (int a = 0;a < 0x10000;a++) oricMemory.ram[a] = (a & FILL_BLOCK) ? 0xFF : 0;
 }
 
 uint8_t MEMPeek(uint16_t a) {
-    if (a >= ORIC_ROM_AT && oricMemory.isROMOn) return romNow[a - ORIC_ROM_AT];
+    if (a >= ORIC_ROM_AT && oricMemory.isROMOn) return MEMReadROM(a);
     const uint8_t *p = readPage[a >> 8];
     return (p == NULL) ? oricMemory.ram[a] : p[a & 0xFF];
 }

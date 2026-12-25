@@ -25,6 +25,11 @@ ROMS = {                                                                        
     "83d341dab126092f7a6d56f6a92bca0643ff3aa6529d896085004f958c9be2ff":"basic10.rom",
     "1b82882eeaddba463e3f89218fd9eb30147345e540bbccf96bf30c14d2e45941":"microdis.rom",
     "60d9aaaa7e787080779acbf8ad7af81fe9b8851af5e395c2f3bf10c114a76a23":"jasmin.rom", # Only for a Jasmin
+    # The rest are only for a Telestrat
+    "0ed991887342fba9e4b71668ff4c14ed93c2b3a19b4874dd0282404a1c442094":"telmon24.rom",
+    "08eaf63a55a7659a6da7c91cf4a57bb0e2e21ff856d0957928605aa5feed09c6":"hyperbas.rom",
+    "49921a9f932f7ecc2947b9b08f0451a393dc48f55317209c44338dc8bcf227ee":"teleass.rom",
+    "f213042b9b166b443b8a5a336a325ba4a2ae9482db369754932a7b3c802ed980":"telmatic.rom",
 }
 
 def Files(source):

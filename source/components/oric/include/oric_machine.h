@@ -27,11 +27,13 @@
 #define ORIC_NEVER      (INT64_MAX / 2)
 
 //      The ROMs, in the order that ORISetROMs() has them
-typedef enum { ROM_ATMOS,ROM_ORIC1,ROM_MICRODISC,ROM_JASMIN,ORIC_ROMS } ORICROM;
+typedef enum { ROM_ATMOS,ROM_ORIC1,ROM_MICRODISC,ROM_JASMIN,ROM_TELEMON,ROM_HYPERBASIC,ROM_TELEASS,ROM_TELEMATIC,ORIC_ROMS } ORICROM;
 
+enum { MACHINE_ATMOS,MACHINE_ORIC1,MACHINE_TELESTRAT,MACHINES };
 enum { DISK_NONE,DISK_MICRODISC,DISK_JASMIN,DISK_KINDS };
 
 typedef struct {
+    int machine;
     ULA ula;
     AY8912 ay;                                                                      // Its registers, for the CPU. Core 1 has another, that makes the sound.
     int ayRegister;                                                                 // -1 for none
@@ -50,8 +52,8 @@ typedef struct {
 bool ORIInitialise(void);                                                           // Early, for its memory. false if there isn't enough
 void ORISetROMs(const ROMFILE *roms);                                               // Then these, in ORICROM's order, before ORIReset()
 void ORIReset(void);                                                                // Turn it off, and on
-void ORISetOric1(bool on);                                                          // These two are from the next reset.
-bool ORIIsOric1(void);
+void ORISetMachine(int machine);                                                    // These two are from the next reset.
+int ORIGetMachine(void);
 void ORISetDisk(int kind);                                                          // Fit an interface, or DISK_NONE
 int ORIGetDisk(void);
 void ORIRunFrame(bool draw);
@@ -89,6 +91,7 @@ bool KEYIsDown(int row,uint8_t columns);                                        
 void KEYType(const char *text);
 bool KEYIsTyping(void);
 bool KEYIsNMI(void);
+uint8_t KEYGetPad(int n);                                                           // Their bits
 bool KEYIsJoystick(void);                                                           // One of the interfaces is fitted
 void KEYSetPad(int n,uint8_t bits);                                                 // From a gamepad,
 void KEYHoldPad(int n,uint8_t bits);                                                // and from control.py
@@ -119,6 +122,13 @@ bool DSKIsAt(uint8_t a);                                                        
 uint8_t DSKRead(uint8_t a,int64_t now);
 void DSKWrite(uint8_t a,uint8_t d,int64_t now);
 bool DSKIsInterrupting(void);
+//      oric_telestrat.c
+void TELReset(int64_t now);
+bool TELIsAt(uint8_t a);                                                            // Is this, in $0300-$03FF, one of these ?
+uint8_t TELRead(uint8_t a,int64_t now);
+void TELWrite(uint8_t a,uint8_t d,int64_t now);
+bool TELIsInterrupting(int64_t now);
+int64_t TELNext(int64_t now);                                                       // When it next could
 //      oric_printer.c
 void PRTSetOn(bool on);
 bool PRTIsOn(void);

@@ -1,4 +1,5 @@
-  -atmos -oric1      which machine : an Oric Atmos, or an Oric-1
+  -atmos -oric1      which machine : an Oric Atmos, or an Oric-1,
+  -telestrat         or a Telestrat
   -load <file>       a .tap file (from the PC, not the storage) : loaded, and run if it says so
   -tape <path>       a .tap file on the storage, for CLOAD
   -realtape          load at a tape's real speed

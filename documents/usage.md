@@ -1,6 +1,6 @@
 # Using the Oric Atmos emulator
 
-It is an Oric Atmos or an Oric-1, with a cassette player, a Microdisc or Jasmin disk interface, and a printer. It needs three ROMs : see `roms.md`.
+It is an Oric Atmos, an Oric-1 or a Telestrat, with a cassette player, a Microdisc or Jasmin disk interface, and a printer. It needs three ROMs : see `roms.md`.
 
 ## Building it
 
@@ -39,6 +39,12 @@ To format a disk with Sedoric, say how big its file is : `INIT B,17,42,D` for 17
 
 What a program writes is saved in the `.dsk` file, a second later.
 
+## The Telestrat
+
+`-telestrat`, or "Machine" in the menu. It has its own disk drives, and wants a STRATSED disk in drive A. Then it asks what to run : 2 (LANGAGE), then 1, is HyperBasic. `DIR`, `SAVE"NAME"` and `LOAD"NAME"` are as on Sedoric.
+
+Gamepads are its own two joysticks. It has no reset button underneath. Tapes are for the other two, so loading one changes it to an Atmos.
+
 ## Keys
 
 | Key | |
@@ -64,7 +70,7 @@ A gamepad is the cursor keys and SPACE, unless "Gamepad" says it is an IJK or a 
 
 | | |
 | --- | --- |
-| `-atmos` `-oric1` | Which machine |
+| `-atmos` `-oric1` `-telestrat` | Which machine |
 | `-load <file>` | A `.tap` file, from anywhere on the PC : loaded, and run if it says so |
 | `-tape <path>` | A `.tap` file on the storage. It isn't loaded until `CLOAD""` |
 | `-realtape` | Load at a tape's real speed |

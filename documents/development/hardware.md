@@ -51,6 +51,17 @@ The addresses are in its ROM. What the bits do is known, and it starts Sedoric 1
 
 Its ROM uses all of these but the RAM and the side. What those do is from CLK's and MAME's source. The ROM looks at the WD1770's "spun up" bit 2.4 seconds after a restore, when the motor has stopped again, so the bit has to stay. If both $03FA and $03FB are 1, this has RAM, as CLK does ; MAME has the ROM.
 
+## The Telestrat
+
+| | |
+| --- | --- |
+| $0300-$030F | The VIA, as on an Atmos |
+| $0310-$0318 | As the Microdisc's, but $0314 doesn't change the ROMs |
+| $031C-$031F | A 6551 : data, status, command, control |
+| $0320-$032F | Another VIA. Port A bits 0-2 are the bank at $C000. Port B is the joysticks : bits 4 to 0 are up, down, fire, left, right, and bit 6 or 7 as a 0 chooses one |
+
+Bank 0 is RAM, 4 TeleMatic (8K, twice), 5 TeleAss, 6 HyperBasic and 7 TeleMon, where it starts. The addresses are from cc65's `telestrat.inc`, the banks from MAME, and the rest from TeleMon's own code. MAME's empty banks read as 0, so TeleMon says there is 67K of RAM. Here it says 64K.
+
 ## Joysticks
 
 On the printer's port. Bits 6 and 7 are outputs, and choose the joystick.
