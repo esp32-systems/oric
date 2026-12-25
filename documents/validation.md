@@ -1,0 +1,30 @@
+# Programs that were tried
+
+From the archive that the owner supplied. None is in the repository. "Played" means that it was got into play, and answered its keys. "Title" is only that its first screens are right. All on the PC, on 25th December 2026.
+
+| Tape | Result |
+| --- | --- |
+| Harrier Attack (Durell) | Played |
+| Oric Invaders (Arcadia) | Played |
+| Xenon 1 (IJK) | Played |
+| Zorgon's Revenge (IJK) | As far as choosing a mission |
+| Don't Press 'Q', Galaxion, Ghostman, The Hobbit, Hunchback, Invaders (IJK), Manic Miner, Mr Wimpy, Scuba Dive | Title |
+| Harrier Attack, The Hobbit, Hunchback, Invaders, Manic Miner, at a tape's real speed (`-realtape`) | Title |
+| La Crypte, Tea For Two, Basic Francais, Oric Toolkit 4, Screen Kit | Title, on an Oric-1. They don't work on an Atmos |
+
+| Disk | Result |
+| --- | --- |
+| Linker (an `ORICDISK` image) | Title |
+| Pinforic (Sedoric 3) | Starts. A program was saved, and loaded again after a restart |
+
+## All of them, by a script
+
+Each was started on an Atmos, and what was on the screen at the end was read. **This only finds those that plainly failed.** That the rest are right hasn't been looked at. The first third of the tapes were done before short files were given their last byte, and 11 of the 46 are from that part.
+
+| | |
+| --- | --- |
+| 964 tapes | 756 started. 152 loaded and went back to "Ready", as they don't start themselves. 10 gave a BASIC error or have the word on their screen. 46 seemed stuck |
+| The 46 | Most are dumps that the archive marks as bad, parts of a larger program, for an Oric-1, or were running after all. The others end early |
+| 221 disks | 149 found a system. 26 of those then say "DOS is altered". 72 say there is none, or ask for a system disk. Four of the 221 files aren't disk images that it knows |
+
+Eight disks, some of which gave those messages, were run in MAME too. Its screens were the same.

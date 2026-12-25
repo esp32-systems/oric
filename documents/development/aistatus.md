@@ -1,0 +1,35 @@
+# Status, for whoever picks this up
+
+It stands alone : read this first, then `plans.md`, then the document for the part you are working on.
+
+## What it is
+
+An emulator of the Oric Atmos and Oric-1 : a 6502, a ULA, a VIA, an AY-3-8912, a cassette player and a Microdisc. It runs on the Olimex ESP32-P4-PC and, from the same code, on a PC with SDL3. It is C, with Python scripts, in the mould of `/aux/systems/common/reference.md`. `commodore-128` is what it was made from.
+
+## Where it is now
+
+**It works on the PC. It builds for the board, but has never been run there.** `../validation.md` is what was tried, `tests.md` what checks it, and `../components/` how each part works.
+
+## What to do next
+
+1. Run it on the board, when the owner says so : `../todo.md`.
+2. Whatever the owner finds.
+
+## Working rules
+
+- **Keep going, and don't stop to ask.** Questions go in "Put off till later" in `plans.md`. Tick boxes there as things are done.
+- **The board isn't yours.** It is `/dev/ttyACM0`, and is shared. Don't upload to it unless the owner says so for that time. `make compile` is always all right.
+- **Never commit ROMs or games.** They are in `build/` and `disks/`, which git ignores. Run `/aux/systems/common/audit.py` before any push.
+- Commit at the end of each stage. There is no remote yet : where it goes is the owner's choice.
+- Other emulators are read for facts, and run to compare with. Their code is never copied.
+- Don't change the other projects.
+- If something the user can see changes, change its document in the same commit.
+
+## Traps
+
+- **`make compile` needs the repository to have a commit.** ESP-IDF asks git for one, and stops if there is none.
+- Check a build's own exit code. In `make ... ; tail log` it is `tail`'s, and that hid a failure once.
+- The ROM's copy has JAM instructions in it. `MEMPeek` shows it as it was, but `oricMemory.rom` isn't.
+- Two emulators with `-control` need different ports.
+- A disk image that is tried is written to. Use a copy.
+- "DOS is altered" and "No operating system on disc" are what those disks say in MAME as well.

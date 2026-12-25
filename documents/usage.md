@@ -1,0 +1,84 @@
+# Using the Oric Atmos emulator
+
+It is an Oric Atmos or an Oric-1, with a cassette player, a Microdisc and a printer. It needs three ROMs : see `roms.md`.
+
+## Building it
+
+```
+make -C source/oric emulator        The PC's, as build/oric. It needs SDL3
+make -C source/oric compile         The board's. It doesn't upload it
+```
+
+## Starting a tape
+
+```
+build/oric -load game.tap
+```
+
+Or put `.tap` files on the SD card (on the PC, the `-storage` directory), press **Print Screen**, and :
+
+1. Choose "Tape", then the file.
+2. Choose "Restart and CLOAD it".
+
+- **If nothing happens after "Ready", type `RUN`.** Some tapes don't start by themselves.
+- **If it goes wrong, try the other machine.** Many early programs only work on an Oric-1. "Machine" in the menu changes it, or `-oric1`.
+- A game in several files on one tape goes on by itself. If each is a file of its own, choose the next when it asks for it.
+- "Loading" can be quick, which is usual, or as a real tape.
+
+## Starting a disk
+
+```
+build/oric -storage mydisks -a /game.dsk
+```
+
+Or choose it for drive A in the menu, then "Restart". The Microdisc is fitted when a disk is put in drive A. Take it out ("Microdisc", "Not fitted") to use tapes with no disk. "Restart and CLOAD it" does that by itself.
+
+What a program writes is saved in the `.dsk` file, a second later.
+
+## Keys
+
+| Key | |
+| --- | --- |
+| Print Screen | The menu |
+| Scroll Lock | The debugger, and to go on again |
+| Ctrl-F12 | Turbo |
+| Ctrl-Escape | Restart |
+| Page Down | The reset button underneath, which stops a program and keeps it |
+| Alt | FUNCT |
+| Backspace | DEL |
+| ` | The pound sign |
+
+The others are where they are on a PC. CTRL and T turns capitals on or off, as on a real one. So Caps Lock does nothing.
+
+## Joysticks
+
+A gamepad is the cursor keys and SPACE, unless "Gamepad" says it is an IJK or a PASE joystick interface. Only programs that were written for those can use them, but they can have two joysticks.
+
+## Options, on the PC
+
+| | |
+| --- | --- |
+| `-atmos` `-oric1` | Which machine |
+| `-load <file>` | A `.tap` file, from anywhere on the PC : loaded, and run if it says so |
+| `-tape <path>` | A `.tap` file on the storage. It isn't loaded until `CLOAD""` |
+| `-realtape` | Load at a tape's real speed |
+| `-a` `-b` `-c` `-d <path>` | A `.dsk` file on the storage, in that drive |
+| `-disk` `-nodisk` | With a Microdisc, or without |
+| `-joystick <n>` | 0 the cursor keys, 1 IJK's, 2 PASE's |
+| `-printer` | What is printed goes to `/printer.txt` on the storage |
+| `-turbo` | The 6502 as fast as it will go |
+| `-storage <dir>` | What is used as the SD card. It is the current directory if not given |
+| `-speed <n>` | 1 to 16 times real speed. 0 is flat out |
+| `-frames <n>` `-screenshot <file>` `-dump <file>` | Stop after so many frames, and save the picture (a PPM file) or the RAM |
+| `-type <text>` | Type this once BASIC is ready. `\n` is RETURN |
+| `-headless` `-control [port]` `-uart` `-debug` `--help` | No window. The control link. The UART. Start in the debugger. All of these |
+
+Settings are kept in `oric.cfg` on the storage. On the board it is `/oric/oric.cfg`.
+
+## Saving
+
+`CSAVE` makes a new `.tap` file, called what the program is, beside the tape that is in. If there is none it is in the top directory. It never changes a file that is there : a second one is `NAME-2.tap`.
+
+## From another computer
+
+`source/scripts/control.py` controls the board by USB, or the PC's with `-r` if that was started with `-control`. With nothing after it, it lists its commands. It can copy files, choose tapes and disks, type, save the picture, and read and change memory.
