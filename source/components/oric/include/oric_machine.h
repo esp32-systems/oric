@@ -111,6 +111,7 @@ bool TPETrapped(void);                                                          
 void TPESetMotor(bool on,int64_t now);
 int64_t TPENext(void);
 void TPERun(int64_t now);
+bool TPEIsMoving(void);
 bool TPEIsTurning(void);                                                            // The quick way, with some left
 int TPEPosition(void);                                                              // Percent
 //      oric_disk.c

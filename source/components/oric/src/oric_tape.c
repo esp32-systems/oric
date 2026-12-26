@@ -25,9 +25,9 @@
 #include <string.h>
 #include <ctype.h>
 #include "common_module.h"
+#include "storage_module.h"
 #include "oric_machine.h"
 #include "tape_module.h"
-#include "storage_module.h"
 #ifndef RUNTIME
 #include "esp_heap_caps.h"
 #endif
@@ -61,6 +61,7 @@ int TPEPosition(void) { return (tape.size == 0) ? 0 : (int)((int64_t)tape.at * 1
 int64_t KEEPINRAM(TPENext)(void) { return TAPNext(&tape); }
 void KEEPINRAM(TPERun)(int64_t t) { if (TAPNext(&tape) <= t) TAPRun(&tape,t); }
 bool TPEGetFast(void) { return fast; }
+bool TPEIsMoving(void) { return tape.motor && !TAPIsAtEnd(&tape); }
 bool TPEIsTurning(void) { return fast && tape.motor && !TAPIsAtEnd(&tape); }
 
 static void *_Allocate(int size) {
