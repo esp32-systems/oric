@@ -1,5 +1,11 @@
 # Changes, newest first
 
+## 26th December 2026
+
+- **Version 1.1.**
+- Empty disks can be made from the menu.
+- Lines that haven't changed aren't queued on the board.
+
 ## 25th December 2026
 
 - The Telestrat, with TeleMon, HyperBasic, TeleAss, TeleMatic and STRATSED disks.

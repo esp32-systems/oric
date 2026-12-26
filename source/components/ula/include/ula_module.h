@@ -26,7 +26,7 @@ typedef struct {                                                                
     int16_t line;                                                                   // 0 to 223
     uint8_t pixels[ULA_CELLS];                                                      // 6 bits each, the top one on the left
     uint8_t colours[ULA_CELLS];                                                     // Ink, and paper in the high 4 bits. Bit 0 red, 1 green, 2 blue
-} ULALINE;
+} __attribute__((aligned(4))) ULALINE;
 
 void ULAReset(ULA *u);
 void ULAFetch(ULA *u,const uint8_t *ram,int line,ULALINE *l);                       // ram is all 64K

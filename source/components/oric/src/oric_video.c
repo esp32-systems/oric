@@ -35,7 +35,9 @@
 #define TOP             ((DSP_HEIGHT - ULA_LINES * DOWN) / 2)
 
 static volatile bool redraw = true;                                                 // The next frame, all of it
-static ULALINE *seen;                                                               // The last frame's
+static struct { uint32_t a,b; } seen[ULA_LINES];                                   // The last frame's : checksums
+
+#define TURN(x,n)       (((x) << (n)) | ((x) >> (32 - (n))))                        // A multiply only changes the bits above it
 static const uint32_t colours[8] = { 0x000000,0xFF0000,0x00FF00,0xFFFF00,0x0000FF,0xFF00FF,0x00FFFF,0xFFFFFF };
 
 static void *_Allocate(int size,bool internal) {
@@ -46,15 +48,35 @@ static void *_Allocate(int size,bool internal) {
     #endif
 }
 
+typedef struct { uint32_t a,b; } SUM;
+
 /**
- * @brief      Draw a line, if it isn't what is there already. A pixel is 4 across, which is 3 words.
+ * @brief      Add to a checksum. It is of words, and then what bytes are left.
  */
-static void KEEPINRAM(_Do)(const ULALINE *l) {
+static inline void _Add(SUM *s,const void *from,int size) {
+    const uint32_t *p = from;
+    for (;size >= 4;size -= 4,p++) { s->a = TURN(s->a ^ *p,13) * 0x9E3779B1u;s->b = TURN(s->b ^ *p,17) * 0x85EBCA6Bu; }
+    for (const uint8_t *q = (const uint8_t *)p;size > 0;size--,q++) { s->a = TURN(s->a ^ *q,13) * 0x9E3779B1u;s->b = TURN(s->b ^ *q,17) * 0x85EBCA6Bu; }
+}
+
+/**
+ * @brief      Is it to be drawn ? Not if it is what is there already. It is known by a checksum, in memory on the chip : on the
+ *             board, copying the line to the queue takes longer than making that.
+ */
+static bool KEEPINRAM(_IsWanted)(const ULALINE *l) {
     static bool all = false;
     if (l->line == 0) { all = redraw;redraw = false; }
-    ULALINE *was = &seen[l->line];
-    if (!all && memcmp(was,l,sizeof(*l)) == 0) return;
-    *was = *l;
+    SUM s = { 0,1 };
+    _Add(&s,l,sizeof(*l));
+    if (!all && seen[l->line].a == s.a && seen[l->line].b == s.b) return false;
+    seen[l->line].a = s.a;seen[l->line].b = s.b;
+    return true;
+}
+
+/**
+ * @brief      Draw a line. A pixel is 4 across, which is 3 words.
+ */
+static void KEEPINRAM(_Do)(const ULALINE *l) {
     uint8_t *buffer = DSPRowBuffer();
     uint32_t *to = (uint32_t *)(buffer + LEFT);
     for (int x = 0;x < ULA_CELLS;x++) {
@@ -76,13 +98,15 @@ static void KEEPINRAM(_Do)(const ULALINE *l) {
 #ifdef RUNTIME
 
 static bool _QueueInitialise(void) { return true; }
-void VIDLine(const ULALINE *l) { _Do(l); }
+void VIDLine(const ULALINE *l) { if (_IsWanted(l)) _Do(l); }
 bool VIDReady(void) { return true; }
 void VIDFlush(void) { }
+void VIDFrame(void) { }
 
 #else
 
 #define JOBS            (256)                                                       // More than a frame, and a power of 2
+#define MOST_LEFT       (64)                                                        // Of the last frame, for another to be drawn
 #define WAKE_AT         (8)                                                         // Waking the task costs more than queueing.
 #define VIDEO_CORE      (1)
 #define VIDEO_PRIORITY  (3)                                                         // Below the sound's and USB's
@@ -107,13 +131,16 @@ static void KEEPINRAM(_Task)(void *arg) {
 static void KEEPINRAM(_Wake)(void) { if (GET(sleeping)) xTaskNotifyGive(task); }
 
 void KEEPINRAM(VIDLine)(const ULALINE *l) {
+    if (!_IsWanted(l)) return;
     if (added - GET(taken) >= JOBS) { _Wake();while (added - GET(taken) >= JOBS) { } }
     jobs[added % JOBS] = *l;
     SET(added,added + 1);
-    if (l->line == ULA_LINES - 1 || added - GET(taken) >= WAKE_AT) _Wake();
+    if (added - GET(taken) >= WAKE_AT) _Wake();
 }
 
-bool KEEPINRAM(VIDReady)(void) { return GET(taken) == GET(added); }
+bool KEEPINRAM(VIDReady)(void) { return added - GET(taken) < MOST_LEFT; }
+
+void KEEPINRAM(VIDFrame)(void) { if (GET(taken) != added) _Wake(); }
 
 /**
  * @brief      Wait until everything queued is drawn, as the frame buffer is wanted.
@@ -121,7 +148,7 @@ bool KEEPINRAM(VIDReady)(void) { return GET(taken) == GET(added); }
 void VIDFlush(void) {
     if (xTaskGetCurrentTaskHandle() == task) return;                                // (It is the drawing that wants it.)
     _Wake();
-    while (!VIDReady()) vTaskDelay(1);
+    while (GET(taken) != added) vTaskDelay(1);
 }
 
 static bool _QueueInitialise(void) {
@@ -135,8 +162,7 @@ static bool _QueueInitialise(void) {
 #endif
 
 bool VIDInitialise(void) {
-    seen = _Allocate(ULA_LINES * sizeof(ULALINE),false);
-    return seen != NULL && _QueueInitialise();
+    return _QueueInitialise();
 }
 
 void VIDRedraw(void) { redraw = true; }

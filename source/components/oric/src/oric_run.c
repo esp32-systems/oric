@@ -97,6 +97,7 @@ bool ORIUpdate(void) {
     #endif
     if (draw) { lastDrawn = now;statistics.drawn++; }
     ORIRunFrame(draw);
+    VIDFrame();
     statistics.frames++;
     const int taken = COMClockMicroseconds() - now;
     statistics.busy += taken;

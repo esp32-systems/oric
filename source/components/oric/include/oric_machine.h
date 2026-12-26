@@ -80,6 +80,7 @@ ORICSTATISTICS *ORIGetStatistics(void);
 //      oric_video.c
 bool VIDInitialise(void);
 bool VIDReady(void);                                                                // The last frame has all been drawn
+void VIDFrame(void);                                                                // One has ended
 void VIDFlush(void);                                                                // Wait until it has
 void VIDRedraw(void);                                                               // All of the next
 void VIDLine(const ULALINE *l);

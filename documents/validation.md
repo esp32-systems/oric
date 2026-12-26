@@ -34,3 +34,7 @@ Each was started on an Atmos, and what was on the screen at the end was read. **
 | 221 disks | 149 found a system. 26 of those then say "DOS is altered". 72 say there is none, or ask for a system disk. Two of the 72 were for a Jasmin, and now start. 30 or more are MS-DOS disks. Four of the 221 files aren't disk images that it knows |
 
 Eight disks, some of which gave those messages, were run in MAME too. Its screens were the same.
+
+## Version 1.1
+
+Sedoric 3 formats an empty disk from the menu, saves to it and lists it. 60 tapes end with the same picture as in version 1.0. On the board, BASIC takes 15% of core 0.

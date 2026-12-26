@@ -32,6 +32,7 @@ On 25th December 2026 : "create an emulator for the oric atmos here using the re
 - [x] 13. Run it on the board. The owner says that the keyboard, video and sound work
 - [x] 14. The Telestrat, which the owner asked for on 25th December 2026. It works on the board too
 - [x] 15. A release, v1.0, whose files were tried on Linux, Windows (Wine) and the board. Then the repository was made public, as the owner asked, on 25th December 2026
+- [ ] 16. Version 1.1 : empty disks
 
 ## Put off till later
 

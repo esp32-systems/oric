@@ -120,10 +120,10 @@ static void *_Allocate(int size) {
 }
 
 /**
- * @brief      Make an empty disk's file : 80 tracks of 17 sectors on each side. SEDORIC's INIT, or another's, does the rest.
+ * @brief      Make an empty disk's file : 82 tracks of 17 sectors on each side, as SEDORIC's INIT makes. It, or another's, does the rest.
  */
 bool DSKCreate(const char *name) {
-    enum { SIDES = 2,TRACKS = 80,SECTORS = 17 };
+    enum { SIDES = 2,TRACKS = 82,SECTORS = 17 };
     static uint8_t header[HEADER_SIZE],nothing[SECTORS * SECTOR_SIZE];
     uint8_t *track = _Allocate(TRACK_SIZE);
     const int32_t h = (STGIsAvailable() && track != NULL) ? FSOpenMode((char *)name,FSMODE_CREATE | FSMODE_WRITE) : -1;
