@@ -61,6 +61,7 @@ int TPEPosition(void) { return (tape.size == 0) ? 0 : (int)((int64_t)tape.at * 1
 int64_t KEEPINRAM(TPENext)(void) { return TAPNext(&tape); }
 void KEEPINRAM(TPERun)(int64_t t) { if (TAPNext(&tape) <= t) TAPRun(&tape,t); }
 bool TPEGetFast(void) { return fast; }
+bool TPEIsTurning(void) { return fast && tape.motor && !TAPIsAtEnd(&tape); }
 
 static void *_Allocate(int size) {
     #ifdef RUNTIME

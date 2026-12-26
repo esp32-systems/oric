@@ -2,6 +2,7 @@
 
 ## 26th December 2026 : since version 1.1
 
+- **Games' own tape loaders are quick too** : everything goes flat out while they read the tape, unless "Loading" is as a real tape.
 - **In a list of files, a letter goes to the first name that starts with it**, and again to the next.
 
 ## 26th December 2026

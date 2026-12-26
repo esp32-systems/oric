@@ -23,7 +23,7 @@ Or put `.tap` files on the SD card (on the PC, the `-storage` directory), press 
 - **If nothing happens after "Ready", type `RUN`.** Some tapes don't start by themselves.
 - **If it goes wrong, try the other machine.** Many early programs only work on an Oric-1. "Machine" in the menu changes it, or `-oric1`.
 - A game in several files on one tape goes on by itself. If each is a file of its own, choose the next when it asks for it.
-- "Loading" can be quick, which is usual, or as a real tape.
+- "Loading" can be quick, which is usual, or as a real tape. When it is quick, everything goes flat out while a game's own loader reads the tape.
 
 ## Starting a disk
 
