@@ -38,3 +38,7 @@ Eight disks, some of which gave those messages, were run in MAME too. Its screen
 ## Version 1.1
 
 Sedoric 3 formats an empty disk from the menu, saves to it and lists it. 60 tapes end with the same picture as in version 1.0. On the board, BASIC takes 15% of core 0.
+
+## The Telestrat's serial port
+
+`python3 source/tests/serial.py`, on the PC, 26th December 2026 : right. A program that uses TeleMon's own calls sent back every byte from 0 to 255 at 9600 baud, and 1000 in blocks of 100. Another received 4000 without a pause at 4800. Nothing was joined to the board's connector.

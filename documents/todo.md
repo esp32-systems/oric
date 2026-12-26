@@ -13,5 +13,5 @@ Outstanding work only. A thing is taken out when it is done.
 
 ## Could be added
 
-- Something on the Telestrat's serial port, and its other cartridges (TeleForth and Stratoric are among the tapes supplied).
+- The Telestrat's other cartridges (TeleForth and Stratoric are among the tapes supplied).
 - Reading joysticks through a real game that uses IJK's or PASE's interface.

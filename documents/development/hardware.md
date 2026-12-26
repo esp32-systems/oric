@@ -57,7 +57,7 @@ Its ROM uses all of these but the RAM and the side. What those do is from CLK's 
 | --- | --- |
 | $0300-$030F | The VIA, as on an Atmos |
 | $0310-$0318 | As the Microdisc's, but $0314 doesn't change the ROMs |
-| $031C-$031F | A 6551 : data, status, command, control |
+| $031C-$031F | A 6551 : data, status, command, control. TeleMon marks a byte that came with an error as `$B0` and the status bits |
 | $0320-$032F | Another VIA. Port A bits 0-2 are the bank at $C000. Port B is the joysticks : bits 4 to 0 are up, down, fire, left, right, and bit 6 or 7 as a 0 chooses one |
 
 Bank 0 is RAM, 4 TeleMatic (8K, twice), 5 TeleAss, 6 HyperBasic and 7 TeleMon, where it starts. The addresses are from cc65's `telestrat.inc`, the banks from MAME, and the rest from TeleMon's own code. MAME's empty banks read as 0, so TeleMon says there is 67K of RAM. Here it says 64K.

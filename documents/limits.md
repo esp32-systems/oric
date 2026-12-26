@@ -6,7 +6,8 @@ All as of 25th December 2026.
 
 - Other disk interfaces than the Microdisc and the Jasmin. A disk for one of those says "No operating system on disc".
 - The 16K Oric-1.
-- The Telestrat's serial port and Minitel : what is sent goes nowhere, and nothing comes. Other cartridges than its usual four.
+- A Minitel. The Telestrat's serial port works (see `usage.md`), but it has no wires that say whether the other end is ready, and a byte waits until the last one has been read, so there is never an overrun.
+- Other cartridges for the Telestrat than its usual four.
 - Saving to a tape at the slow speed as it would sound. `CSAVE` is always caught.
 
 ## Where it differs from a real one

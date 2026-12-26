@@ -47,6 +47,8 @@ What a program writes is saved in the `.dsk` file, a second later.
 
 Gamepads are its own two joysticks. It has no reset button underneath. Tapes are for the other two, so loading one changes it to an Atmos.
 
+**Its serial port** is the board's UEXT connector : pin 3 sends and pin 4 receives, at 3.3V, and nothing else is used. On a PC it is TCP port 6511, with `-uart`. TeleMon starts it at 9600 baud, with 8 bits and no parity. A program that reads with `XRD0` can't keep up with that for more than about 500 bytes, but can with 4800.
+
 ## Keys
 
 | Key | |

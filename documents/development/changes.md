@@ -1,5 +1,9 @@
 # Changes, newest first
 
+## 26th December 2026 : version 1.3
+
+- **The Telestrat's serial port sends and receives.** On the board it is the UEXT connector, and on a PC TCP port 6511 (`-uart`).
+
 ## 26th December 2026 : version 1.2
 
 - **The board's green LED flashes while something loads.**
