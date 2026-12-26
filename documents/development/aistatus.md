@@ -1,5 +1,7 @@
 # Status, for whoever picks this up
 
+**Version 1.1 is released**, and its own files were tried on Linux, Windows (Wine) and the board, where it keeps to full speed (26th December 2026).
+
 It stands alone : read this first, then `plans.md`, then the document for the part you are working on.
 
 ## What it is
