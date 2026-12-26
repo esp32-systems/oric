@@ -1,6 +1,6 @@
 # Changes, newest first
 
-## 26th December 2026 : since version 1.1
+## 26th December 2026 : version 1.2
 
 - **The board's green LED flashes while something loads.**
 - **Games' own tape loaders are quick too** : everything goes flat out while they read the tape, unless "Loading" is as a real tape.
