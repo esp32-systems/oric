@@ -113,6 +113,7 @@ void TPERun(int64_t now);
 int TPEPosition(void);                                                              // Percent
 //      oric_disk.c
 bool DSKInsert(int drive,const char *name);                                         // A .dsk file on the storage, or "" for none
+bool DSKCreate(const char *name);                                                   // Make an empty one's file
 const char *DSKWhere(int drive);
 void DSKUpdate(void);                                                               // Save what has been written. Call it each frame
 void DSKReset(void);

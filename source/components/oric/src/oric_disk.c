@@ -120,6 +120,25 @@ static void *_Allocate(int size) {
 }
 
 /**
+ * @brief      Make an empty disk's file : 80 tracks of 17 sectors on each side. SEDORIC's INIT, or another's, does the rest.
+ */
+bool DSKCreate(const char *name) {
+    enum { SIDES = 2,TRACKS = 80,SECTORS = 17 };
+    static uint8_t header[HEADER_SIZE],nothing[SECTORS * SECTOR_SIZE];
+    uint8_t *track = _Allocate(TRACK_SIZE);
+    const int32_t h = (STGIsAvailable() && track != NULL) ? FSOpenMode((char *)name,FSMODE_CREATE | FSMODE_WRITE) : -1;
+    memcpy(header,"MFM_DISK",8);header[8] = SIDES;header[12] = TRACKS;header[16] = 1; // The last is that a side's tracks are together.
+    bool ok = h >= 0 && FSWrite(h,header,HEADER_SIZE) == HEADER_SIZE;
+    for (int i = 0;i < SIDES * TRACKS && ok;i++) {
+        _MakeTrack(track,nothing,SECTORS,i % TRACKS,i / TRACKS);
+        ok = FSWrite(h,track,TRACK_SIZE) == TRACK_SIZE;
+    }
+    free(track);
+    if (h >= 0) ok = FSClose(h) >= 0 && ok;
+    return ok;
+}
+
+/**
  * @brief      Read an open file as a disk.
  */
 static bool _Read(int32_t h,FDCDISK *d) {
