@@ -133,7 +133,7 @@ static void _Information(int item,const char **name,char *value) {
     *name = names[item];
     switch (item) {
         case 0:     sprintf(value,"%d",ORIFrameCycle() / ORIC_LINE);break;
-        case 1:     sprintf(value,"%d",ORIFrameCycle() % ORIC_LINE);break;
+        case 1:     sprintf(value,"%d",ORIFrameCycle());break;
         case 2:     sprintf(value,"%02X",ORIReadVIA(15));break;
         case 3:     sprintf(value,"%02X",ORIReadVIA(0));break;
         case 4:     sprintf(value,"%02X",ORIReadVIA(13));break;

@@ -64,6 +64,21 @@ Gamepads are its own two joysticks. It has no reset button underneath. Tapes are
 
 The others are where they are on a PC. CTRL and T turns capitals on or off, as on a real one. So Caps Lock does nothing.
 
+## The debugger
+
+| | |
+| --- | --- |
+| Scroll Lock | Stop, and run again |
+| F5, Escape | Run |
+| F7, F8 | One instruction, or over a call |
+| F9 | A breakpoint at the top line, or none |
+| F2 | Back to where it is |
+| F1 | Restart |
+| F3, then F4 and F6 | The memory is a page of the RAM, and the one before or after |
+| 0-9, A-F | The code's address. With Shift, the memory's |
+| Up, Down | The memory, a screenful back or on |
+| Tab, held | The picture |
+
 ## Joysticks
 
 A gamepad is the cursor keys and SPACE, unless "Gamepad" says it is an IJK or a PASE joystick interface. Only programs that were written for those can use them, but they can have two joysticks.
@@ -95,6 +110,10 @@ Settings are kept in `oric.cfg` on the storage. On the board it is `/oric/oric.c
 
 `CSAVE` makes a new `.tap` file, called what the program is, beside the tape that is in. If there is none it is in the top directory. It never changes a file that is there : a second one is `NAME-2.tap`.
 
-## From another computer
+## Controlling it from the PC
 
-`source/scripts/control.py` controls the board by USB, or the PC's with `-r` if that was started with `-control`. With nothing after it, it lists its commands. It can copy files, choose tapes and disks, type, save the picture, and read and change memory.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+
+```
+control.py shot   save the display, as shot.png
+```
