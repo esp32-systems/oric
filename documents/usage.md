@@ -96,7 +96,7 @@ A gamepad is the cursor keys and SPACE, unless "Gamepad" says it is an IJK or a 
 | `-a` `-b` `-c` `-d <path>` | A `.dsk` file on the storage, in that drive |
 | `-disk` `-jasmin` `-nodisk` | With a Microdisc, a Jasmin, or neither. `-a` chooses by itself, so put these after it |
 | `-joystick <n>` | 0 the cursor keys, 1 IJK's, 2 PASE's, 3 the same keys but right is DOWN |
-| `-printer` | What is printed goes to `/printer.txt` on the storage |
+| `-printer` | What is printed goes to `printer.txt` on the storage (on the board, in `/oric`) |
 | `-turbo` | The 6502 as fast as it will go |
 | `-storage <dir>` | What is used as the SD card. It is the current directory if not given |
 | `-speed <n>` | 1 to 16 times real speed. 0 is flat out |

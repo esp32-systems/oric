@@ -3,6 +3,7 @@
 ## 28th December 2026 : version 1.5
 
 - **On the SD card, everything is in `/oric`** : the ROMs in `/oric/system`, which were in `/roms`. Move yours, or it won't find them.
+- **The menu's lists start in `/oric`**, if it is there and nothing has been chosen yet, and not at the top of the card. So is `printer.txt`.
 
 ## 28th December 2026 : version 1.4
 

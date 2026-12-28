@@ -17,7 +17,11 @@
 #include "oric_machine.h"
 #include "storage_module.h"
 
+#ifdef RUNTIME
 #define FILE_NAME       "/printer.txt"
+#else
+#define FILE_NAME       "/oric/printer.txt"                                         // The rest of the card is for other things.
+#endif
 #define SIZE            (4096)
 #define SAVE_AFTER      (ORIC_CLOCK)
 
