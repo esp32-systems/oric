@@ -1,6 +1,6 @@
 # Changes, newest first
 
-## Not released yet
+## 28th December 2026 : version 1.5
 
 - **On the SD card, everything is in `/oric`** : the ROMs in `/oric/system`, which were in `/roms`. Move yours, or it won't find them.
 
