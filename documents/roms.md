@@ -8,7 +8,7 @@ The Oric needs three. The others are only for a Jasmin or a Telestrat. None is i
 
 - If any is missing, or is the wrong size, the display lists it. It starts by itself when they are all there.
 - They can be sent to a board that is running, even one that is waiting for them : `python3 source/scripts/control.py roms`. One that is already running a machine must be restarted to use new ones.
-- **On the PC** the "SD card" is the `-storage` directory, so it is `roms/oric/` in that. If they aren't there, `build/roms/oric/`, beside the program, is looked in.
+- **On the PC** the "SD card" is the `-storage` directory, so it is `oric/system/` in that. If they aren't there, `build/roms/oric/`, beside the program, is looked in.
 
 ## What is needed
 
