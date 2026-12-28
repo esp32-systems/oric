@@ -1,5 +1,9 @@
 # Changes, newest first
 
+## Not released yet
+
+- **On the SD card, everything is in `/oric`** : the ROMs in `/oric/system`, which were in `/roms`. Move yours, or it won't find them.
+
 ## 28th December 2026 : version 1.4
 
 - **Shift-Pause goes to the launcher's menu**, and so does Ctrl-Alt-AltGr with Shift, on a board that has the launcher.

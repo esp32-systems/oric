@@ -31,7 +31,7 @@ def Exchange(uart, data, seconds):
     return back
 
 with tempfile.TemporaryDirectory() as tmp:
-    shutil.copytree(ROMS, os.path.join(tmp, "roms/oric"))
+    shutil.copytree(ROMS, os.path.join(tmp, "oric/system"))
     with socket.socket() as s: s.bind(("127.0.0.1", 0));port = str(s.getsockname()[1])
     p = subprocess.Popen([os.path.join(TOP, "build/oric"), "-storage", tmp, "-headless", "-telestrat", "-uart", "-control", port],
                          env = dict(os.environ, SDL_VIDEODRIVER = "dummy", SDL_AUDIODRIVER = "dummy"), stdout = subprocess.DEVNULL, stderr = subprocess.DEVNULL)
