@@ -1,4 +1,4 @@
-# The 6502 : `components/cpu6502`
+# The 6502 : `shared/parts/6502`
 
 The C128's, with every undocumented instruction. It passes all of SingleStepTests' (186,544 tests).
 

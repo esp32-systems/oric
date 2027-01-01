@@ -1,4 +1,4 @@
-# Disks : `components/wd1793`, and `oric_disk.c`
+# Disks : `shared/parts/wd1793`, and `oric_disk.c`
 
 **The WD1793 works on whole tracks**, every byte of them, as `.dsk` files have them. It finds a sector by looking for its ID as the disk turns. So formatting, odd sector sizes and reading IDs need nothing special.
 

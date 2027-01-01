@@ -59,7 +59,7 @@ jobs:
       - name: Build
         run: CMAKE_PREFIX_PATH="$HOME/sdl" make -C source/oric emulator
       - name: Test the parts that need no ROMs
-        run: make -C source/shared/parts/6502/test test && make -C source/shared/parts/ay-3-8912/test test && for part in tape wd1793; do make -C source/components/$part/test test; done
+        run: make -C source/shared/parts/6502/test test && make -C source/shared/parts/ay-3-8912/test test && make -C source/shared/parts/wd1793/test test && for part in tape; do make -C source/components/$part/test test; done
       - name: Put it together
         run: |
           mkdir -p out && cp build/oric LICENSE NOTICE documents/*.md out/
