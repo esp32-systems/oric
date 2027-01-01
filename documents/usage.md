@@ -89,6 +89,8 @@ A gamepad is the cursor keys and SPACE, unless "Gamepad" says it is an IJK or a 
 
 | | |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
+| `-start <file>` | Start one that is on the storage |
 | `-atmos` `-oric1` `-telestrat` | Which machine |
 | `-load <file>` | A `.tap` file, from anywhere on the PC : loaded, and run if it says so |
 | `-tape <path>` | A `.tap` file on the storage. It isn't loaded until `CLOAD""` |
