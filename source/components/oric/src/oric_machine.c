@@ -26,7 +26,7 @@
 #include <string.h>
 #include "common_module.h"
 #include "oric_machine.h"
-#include "via_module.h"
+#include "6522.h"
 #ifdef CPU_DEBUGGER
 #include "cpu_debugger.h"
 #endif

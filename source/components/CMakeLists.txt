@@ -29,7 +29,7 @@ if (NOT EXISTS ${SHARED_DIR}/common)
     endif()
 endif()
 
-set(LIBRARY_PARTS common display usb keyboard hid sound storage roms network via cpu6502 ula ay8912 tape wd1793 oric control)
+set(LIBRARY_PARTS common display usb keyboard hid sound storage roms network 6522 cpu6502 ula ay8912 tape wd1793 oric control)
 
 set(LIBRARY_SOURCES "")
 set(LIBRARY_INCLUDES include)

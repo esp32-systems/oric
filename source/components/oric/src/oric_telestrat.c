@@ -23,7 +23,7 @@
 
 #include "common_module.h"
 #include "oric_machine.h"
-#include "via_module.h"
+#include "6522.h"
 
 #define SERIAL_AT       (0x1C)                                                      // In page 3
 #define VIA_AT          (0x20)
