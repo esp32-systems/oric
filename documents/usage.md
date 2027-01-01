@@ -96,7 +96,7 @@ A gamepad is the cursor keys and SPACE, unless "Gamepad" says it is an IJK or a 
 | `-a` `-b` `-c` `-d <path>` | A `.dsk` file on the storage, in that drive |
 | `-disk` `-jasmin` `-nodisk` | With a Microdisc, a Jasmin, or neither. `-a` chooses by itself, so put these after it |
 | `-joystick <n>` | 0 the cursor keys, 1 IJK's, 2 PASE's, 3 the same keys but right is DOWN |
-| `-printer` | What is printed goes to `printer.txt` on the storage (on the board, in `/oric`) |
+| `-printer` | What is printed goes to `printer.txt` on the storage (on the board, in `/software/oric`) |
 | `-turbo` | The 6502 as fast as it will go |
 | `-storage <dir>` | What is used as the SD card. It is the current directory if not given |
 | `-speed <n>` | 1 to 16 times real speed. 0 is flat out |
@@ -104,7 +104,7 @@ A gamepad is the cursor keys and SPACE, unless "Gamepad" says it is an IJK or a 
 | `-type <text>` | Type this once BASIC is ready. `\n` is RETURN |
 | `-headless` `-control [port]` `-uart` `-debug` `--help` | No window. The control link. The UART. Start in the debugger. All of these |
 
-Settings are kept in `oric.cfg` on the storage. On the board it is `/oric/oric.cfg`.
+Settings are kept in `oric.cfg` on the storage. On the board it is `/software/oric/oric.cfg`.
 
 ## Saving
 
